@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>Student House Allocation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #172554;
+      --blue: #2563eb;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --surface: #ffffff;
+      --bg: #f3f6fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #e0eaff 0, var(--bg) 52%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .app {
+      width: min(100%, 460px);
+      background: var(--surface);
+      border: 1px solid #e5eaf2;
+      border-radius: 24px;
+      padding: clamp(24px, 6vw, 36px);
+      box-shadow: 0 18px 55px rgba(23, 37, 84, .12);
+    }
+    .school-mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      background: #eaf1ff;
+      color: var(--blue);
+      font-size: 28px;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      color: var(--navy);
+      font-size: clamp(1.55rem, 5vw, 2rem);
+      letter-spacing: -.04em;
+    }
+    .intro {
+      margin: 9px 0 28px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: .96rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 650;
+      font-size: .94rem;
+    }
+    input {
+      width: 100%;
+      min-height: 56px;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 0 16px;
+      font: inherit;
+      font-size: 1.1rem;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+    }
+    button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--blue);
+      color: white;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s, background .12s;
+    }
+    button:hover { background: #1d4ed8; }
+    button:active { transform: scale(.99); }
+    button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    .message {
+      min-height: 24px;
+      margin: 10px 0 0;
+      color: #b42318;
+      font-size: .88rem;
+    }
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 22px 16px;
+      border: 1px solid #bfdbfe;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #eff6ff, #f8fbff);
+      text-align: center;
+      animation: appear .22s ease-out;
+    }
+    .result.visible { display: block; }
+    .result small {
+      display: block;
+      color: #475569;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: .72rem;
+    }
+    .house {
+      display: block;
+      margin: 7px 0 5px;
+      color: var(--navy);
+      font-size: clamp(2rem, 9vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+    .details { color: #52627a; font-size: .9rem; }
+    .rule {
+      margin-top: 26px;
+      padding-top: 19px;
+      border-top: 1px solid #edf0f5;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 360px) {
+      body { padding: 12px; }
+      .app { border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="school-mark" aria-hidden="true">🏫</div>
+    <h1>Student House Allocation</h1>
+    <p class="intro">Enter a student's index number to find their house.</p>
+
+    <form id="allocationForm" novalidate>
+      <label for="indexNumber">Student Index Number</label>
+      <input
+        id="indexNumber"
+        name="indexNumber"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="Enter index number"
+        aria-describedby="message"
+        maxlength="20"
+        autofocus
+      >
+      <button type="submit">OK · Find House</button>
+      <p class="message" id="message" role="alert" aria-live="polite"></p>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" aria-atomic="true">
+      <small>Assigned House</small>
+      <strong class="house" id="houseName"></strong>
+      <span class="details" id="calculation"></span>
+    </section>
+
+    <div class="rule">
+      House allocation is based on the remainder when the index number is divided by 4.
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('allocationForm');
+    const input = document.getElementById('indexNumber');
+    const message = document.getElementById('message');
+    const result = document.getElementById('result');
+    const houseName = document.getElementById('houseName');
+    const calculation = document.getElementById('calculation');
+
+    const houses = [
+      'Olu House',
+      'Nelum House',
+      'Manel House',
+      'Kumudu House'
+    ];
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const rawValue = input.value.trim();
+
+      if (!/^\d+$/.test(rawValue)) {
+        message.textContent = 'Please enter a valid whole-number index number.';
+        result.classList.remove('visible');
+        input.focus();
+        return;
+      }
+
+      const index = Number(rawValue);
+      if (!Number.isSafeInteger(index) || index < 1) {
+        message.textContent = 'Please enter a positive index number.';
+        result.classList.remove('visible');
+        input.focus();
+        return;
+      }
+
+      const remainder = index % 4;
+      const house = houses[remainder];
+
+      message.textContent = '';
+      houseName.textContent = house;
+      calculation.textContent = `${index} ÷ 4 gives a remainder of ${remainder}.`;
+      result.classList.add('visible');
+    });
+
+    input.addEventListener('input', () => {
+      message.textContent = '';
+    });
+  </script>
+</body>
+</html>
