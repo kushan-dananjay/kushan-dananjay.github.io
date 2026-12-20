@@ -1,165 +1,687 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ICT classes for Grade 6–11 students. Interactive theory, past papers, unit tests and practical computer lessons by National School ICT Teacher Kushan Dhananjaya">
-  <title>Kushan ICT | Learn ICT with Confidence</title>
-  <link rel="canonical" href="https://kushanict.com" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
-  <link rel="manifest" href="/images/favicon/site.webmanifest">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushan ICT | Learn ICT with confidence</title>
+<meta name="description" content="ICT classes for Grade 6 to 11 in Kelaniyamulla, Koswadiya, Thuththiripitiya with Kushan Dhananjaya, National School ICT teacher. Theory, tutes, practicals and past papers.">
+<link rel="canonical" href="https://kushanict.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kushan ICT | Learn ICT with confidence">
+<meta property="og:description" content="ICT classes for Grade 6 to 11 in Kelaniyamulla, Koswadiya and Thuththiripitiya.">
+<meta property="og:url" content="https://kushanict.com/">
+<meta property="og:image" content="https://kushanict.com/images/main.png">
+<meta name="theme-color" content="#FFD23F">
+<script>(function(){var m;try{m=localStorage.getItem("kict-mode")}catch(e){}if(m!=="day"&&m!=="night"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-mode",m)})();</script>
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Kushan ICT","url":"https://kushanict.com/","telephone":"+94767094306","description":"ICT classes for Grade 6 to 11, in Kelaniyamulla, Koswadiya and Thuththiripitiya.","areaServed":["Kelaniyamulla","Koswadiya","Thuththiripitiya"],"founder":{"@type":"Person","name":"Kushan Dhananjaya","jobTitle":"National School Teacher"}}
+</script>
+<style>
+/* ---------- Tokens: Day = sunshine yellow with tie-red keys; Night = navy with yellow keys ---------- */
+:root{
+  --field:#FFD23F;--on-field:#1C2130;--on-field-2:#4A4838;--yel:#FFD23F;--on-yel:#1C2130;
+  --bg:#FFFFFF;--tray:#EFF1F6;--ink:#1C2130;--muted:#596074;--line:#D8DCE6;
+  --deck:#1C2130;--deck-ink:#F2F3F7;--deck-muted:#AEB5C7;--deck-line:#343A4C;
+  --tie:#DC2B5C;--focus:#2457FF;--dock:rgba(255,255,255,.94);
+  --kt0:#FFFFFF;--kt20:#F1F2F6;--ks0:#DFE2EA;--ke0:#B2B8C6;--kl0:#1C2130;
+  --mt:#EA3A6E;--mt2:#DC2B5C;--ms:#C11F4F;--me:#8A1135;--ml:#FFFFFF;
+  --shc:rgba(90,64,0,.5);
+  --glow-bg:radial-gradient(120% 80% at 50% 30%,rgba(255,255,255,.9),rgba(255,255,255,.42) 55%,rgba(255,255,255,.22));
+  --glow-line:rgba(255,255,255,.9);--glow-shadow:0 0 60px 10px rgba(255,255,255,.55),0 0 140px 30px rgba(255,246,200,.5);
+  --display:"Baloo 2","Lexend",system-ui,sans-serif;
+  --body:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+:root[data-mode=night]{
+  --field:#1C2130;--on-field:#F2F3F7;--on-field-2:#B9C0D2;
+  --bg:#13151C;--tray:#191C26;--ink:#EEF0F6;--muted:#A9B0C2;--line:#2B303E;
+  --deck:#0C0E14;--deck-line:#262B38;
+  --tie:#FFD23F;--focus:#8FB0FF;--dock:rgba(19,21,28,.94);
+  --kt0:#383E51;--kt20:#2F3446;--ks0:#232838;--ke0:#0D1018;--kl0:#EEF0F6;
+  --mt:#FFDA55;--mt2:#FFCB2B;--ms:#EDB516;--me:#B48600;--ml:#1C2130;
+  --shc:rgba(0,0,0,.55);
+  --glow-bg:radial-gradient(120% 80% at 50% 30%,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.03));
+  --glow-line:rgba(255,255,255,.22);--glow-shadow:0 0 70px 10px rgba(110,140,255,.24),0 0 150px 30px rgba(90,110,255,.14);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);line-height:1.05}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+section{padding:clamp(60px,8vw,104px) 0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:14px}
+.lede{font-size:17px;color:var(--muted);max-width:60ch;margin:0}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Keycap: the one building block of the page ---------- */
+.k{--kt:var(--kt0);--kt2:var(--kt20);--ks:var(--ks0);--ke:var(--ke0);--kl:var(--kl0);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:0 22px 6px;border:0;border-radius:12px;background:var(--ks);color:var(--kl);
+  font:600 16px/1.15 var(--body);text-decoration:none;text-align:center;cursor:pointer;
+  box-shadow:0 5px 0 var(--ke),0 12px 18px -8px rgba(14,18,30,.55);
+  transition:transform .08s ease-out,box-shadow .08s ease-out;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.k::before{content:"";position:absolute;inset:3px 5px 8px;border-radius:9px;background:linear-gradient(180deg,var(--kt),var(--kt2));box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.k>*{position:relative}
+.k:hover::before{filter:brightness(1.04)}
+.k:active,.k.down,.k[aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px 0 var(--ke),0 4px 8px -4px rgba(14,18,30,.6)}
+.k:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.k-light{--kt:#FFFFFF;--kt2:#F1F2F6;--ks:#DFE2EA;--ke:#B2B8C6;--kl:#1C2130}
+.k-sun,.k[aria-pressed=true]{--kt:#FFDA55;--kt2:#FFCB2B;--ks:#EDB516;--ke:#B48600;--kl:#1C2130}
+.k-dark{--kt:#3A4053;--kt2:#30364A;--ks:#262B3B;--ke:#0F121A;--kl:#F2F3F7}
+.k-tie{--kt:var(--mt);--kt2:var(--mt2);--ks:var(--ms);--ke:var(--me);--kl:var(--ml)}
+.k.sm{min-height:44px;padding:0 16px 5px;font-size:15px;border-radius:10px}
+.k.sm::before{border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:center}
+
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:var(--field);color:var(--on-field);transition:background-color .2s,box-shadow .2s}
+.hdr.scrolled{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font:800 23px/1 var(--display);white-space:nowrap}
+.logo .k{min-height:38px;width:38px;padding:0 0 5px;font-size:18px;border-radius:9px;box-shadow:0 3px 0 var(--ke),0 7px 10px -6px rgba(14,18,30,.5);cursor:inherit}
+.logo .k::before{inset:2px 3px 6px;border-radius:7px}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.hdr .k.sm{min-height:42px}
+.menu-btn{display:none}
+.k.sm.mode-btn{width:44px;padding:0 0 5px}
+.mode-btn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mode-btn .sun,:root[data-mode=night] .mode-btn .moon{display:none}
+:root[data-mode=night] .mode-btn .sun{display:block}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.mode-anim,.mode-anim *,.mode-anim *::before,.mode-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease,fill .45s ease,stroke .45s ease!important}
+@media (max-width:920px){
+  .menu-btn{display:inline-flex}
+  .mode-btn{margin-left:auto}
+  .nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--bg);box-shadow:0 1px 0 var(--line),0 18px 30px -18px rgba(0,0,0,.35);display:none}
+  .hdr.open .nav{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:6px 20px 14px}
+  .nav a{display:block;padding:13px 0;color:var(--ink);font-size:17px;border-bottom:1px solid var(--line)}
+  .nav li:last-child a{border-bottom:0}
+  .hdr .wa-top{display:none}
+}
+
+/* ---------- Hero: a tuition-class poster built from keycaps ---------- */
+.hero{background:var(--field);color:var(--on-field);padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px;align-items:end;min-height:min(84vh,700px)}
+.hero-copy{align-self:center;padding:48px 0 80px}
+.hero h1{font-size:clamp(40px,5.4vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.01em;max-width:14ch}
+.hero .intro{font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:44ch;margin:20px 0 30px;color:var(--on-field)}
+.where{margin:26px 0 0;font-size:15px;color:var(--on-field-2)}
+.art{position:relative;height:clamp(440px,50vw,640px)}
+.art::before{content:"";position:absolute;left:50%;bottom:0;width:min(78%,430px);height:80%;translate:-50% 0;z-index:0;border-radius:36px 36px 0 0;background:var(--glow-bg);border:1.5px solid var(--glow-line);border-bottom:0;box-shadow:var(--glow-shadow)}
+.me{position:absolute;bottom:0;left:50%;height:86%;width:auto;max-width:none;translate:-52% 0;z-index:2;pointer-events:none;user-select:none;filter:drop-shadow(0 18px 28px var(--shc))}
+.bk{--s:clamp(84px,11vw,140px);position:absolute;width:var(--s);height:var(--s);min-height:0;padding:0 0 calc(var(--s)*.08);rotate:var(--r);
+  border-radius:calc(var(--s)*.17);font:600 calc(var(--s)*.42)/1 var(--body);cursor:default;
+  box-shadow:0 calc(var(--s)*.065) 0 var(--ke),0 calc(var(--s)*.2) calc(var(--s)*.2) calc(var(--s)*-.08) var(--shc)}
+.bk::before{inset:calc(var(--s)*.035) calc(var(--s)*.07) calc(var(--s)*.11);border-radius:calc(var(--s)*.13)}
+.bk.down{transform:translateY(calc(var(--s)*.05));box-shadow:0 calc(var(--s)*.015) 0 var(--ke),0 calc(var(--s)*.06) calc(var(--s)*.08) calc(var(--s)*-.04) var(--shc)}
+.bk-i{left:3%;top:20%;--r:-10deg;z-index:1}
+.bk-c{left:62%;top:8%;--r:8deg;z-index:1}
+.bk-t{left:70%;top:51%;--r:-6deg;z-index:3}
+.tag{position:absolute;left:0;bottom:8%;z-index:4;margin:0;padding:12px 18px 13px;display:grid;gap:1px;background:#fff;color:#1C2130;border-radius:12px;rotate:-3deg;font-size:13.5px;line-height:1.35;box-shadow:0 16px 30px -14px var(--shc)}
+.tag b{font:800 20px/1.15 var(--display)}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
+  .hero-copy{padding:34px 0 16px}
+  .art{height:clamp(400px,118vw,580px)}
+  .bk{--s:clamp(66px,18vw,112px)}
+  .bk-i{left:2%;top:13%}.bk-c{left:67%;top:2%}.bk-t{left:73%;top:47%}
+  .tag{bottom:6%}
+}
+
+/* ---------- How each lesson works: a real flowchart ---------- */
+.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,7vw,100px);align-items:start}
+.how-intro{position:sticky;top:110px}
+.legend{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;color:var(--muted);font-size:15px}
+.legend li{display:flex;align-items:center;gap:14px}
+.sym{flex:none;width:46px;height:24px;border:2px solid var(--ink)}
+.sym-term{border-radius:99px;background:var(--ink)}
+.sym-proc{border-radius:3px;background:var(--bg)}
+.sym-dec{width:22px;height:22px;margin:0 12px;rotate:45deg;background:var(--yel)}
+.flowbox{position:relative;max-width:560px}
+.flow{list-style:none;margin:0;padding:0 0 0 60px}
+.fn{position:relative;margin:0 0 46px}
+.fn:last-child{margin-bottom:0}
+.fn:not(:last-child)::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:46px;background:var(--ink);translate:-50% 0}
+.fn+.fn::before{content:"";position:absolute;left:50%;top:-11px;translate:-50% 0;border:7px solid transparent;border-top:11px solid var(--ink);border-bottom:0;z-index:1}
+.term{width:fit-content;margin-inline:auto;padding:12px 28px 13px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 18px/1.2 var(--display)}
+.proc{border:2px solid var(--ink);border-radius:6px;background:var(--bg);padding:15px 20px 17px}
+.proc b{display:block;font:700 21px/1.2 var(--display)}
+.proc span{display:block;margin-top:5px;color:var(--muted);font-size:15px;line-height:1.55}
+.dec{height:150px}
+.dia{position:absolute;left:50%;top:50%;width:106px;height:106px;translate:-50% -50%;rotate:45deg;border:2px solid var(--ink);background:var(--yel)}
+.dec b{position:absolute;inset:0;display:grid;place-items:center;font:700 18px/1.1 var(--display);color:var(--on-yel)}
+.dec em{position:absolute;font:600 14px/1 var(--body);font-style:normal}
+.dec .no{right:calc(50% + 84px);top:calc(50% - 24px);color:var(--tie)}
+.dec .yes{left:calc(50% + 12px);top:calc(100% + 15px)}
+.loop{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.loop path{fill:none;stroke:var(--tie);stroke-width:2.5;stroke-dasharray:7 6}
+.loop polygon{fill:var(--tie)}
+@media (max-width:900px){
+  .how-grid{grid-template-columns:minmax(0,1fr)}
+  .how-intro{position:static}
+  .flow{padding-left:46px}
+}
+
+/* ---------- Grades: the keyboard's number row, in three stages ---------- */
+.grades{background:var(--deck);color:var(--deck-ink);--focus:#FFD23F}
+.grades .lede{color:var(--deck-muted)}
+.stages{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px)}
+.keys{display:flex;gap:12px;width:fit-content;margin-bottom:26px;padding:14px 16px 19px;border-radius:18px;background:rgba(0,0,0,.32);box-shadow:inset 0 3px 8px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.05)}
+.keys .k{width:74px;height:74px;min-height:0;padding:0 0 8px;font:600 25px/1 var(--body);border-radius:13px;cursor:default}
+.keys .k small{position:absolute;left:12px;top:10px;font:500 10.5px/1 var(--body);opacity:.72;z-index:1}
+.stage h3{font-size:clamp(26px,2.6vw,32px);font-weight:800}
+.stage p{margin:10px 0 0;color:var(--deck-muted);font-size:16px;line-height:1.6;max-width:36ch}
+.grades .row{margin-top:48px}
+@media (max-width:860px){.stages{grid-template-columns:minmax(0,1fr);gap:40px}}
+
+/* ---------- Places ---------- */
+.places ul{list-style:none;margin:38px 0 0;padding:0;border-top:2px solid var(--ink)}
+.place{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 250px;gap:14px 36px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.place h3{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.place b{font-weight:600;font-size:17.5px}
+.place p{margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:46ch}
+.place .k{justify-self:end}
+@media (max-width:900px){
+  .place{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}
+  .place .k{justify-self:start;margin-top:10px}
+}
+
+/* ---------- About ---------- */
+.about{background:var(--tray)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,7vw,100px);align-items:center}
+.motto{margin:0;font:800 clamp(42px,5.6vw,62px)/1.02 var(--display)}
+.caret{display:inline-block;width:.42em;height:.78em;margin-left:.08em;background:var(--tie);vertical-align:-.02em}
+.about p{max-width:58ch}
+@media (max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Binary warm-up ---------- */
+.warm .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,88px);align-items:center}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 10px}
+.bit{display:grid;gap:8px;text-align:center}
+.bit small{font-size:13px;font-weight:500;color:var(--muted)}
+.bit .k{min-height:60px;width:100%;padding:0 0 7px;font:600 25px/1 var(--body)}
+.total{display:flex;align-items:baseline;gap:14px;margin:26px 0 6px;color:var(--muted);font-size:15px}
+.total output{font:800 48px/1 var(--display);color:var(--ink)}
+.msg{min-height:1.6em;margin:0 0 20px;font-weight:500}
+.msg.ok{display:inline-block;background:var(--yel);color:var(--on-yel);padding:3px 10px;border-radius:6px}
+.warm .lede+.lede{margin-top:12px}
+@media (max-width:860px){.warm .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.bits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,88px);align-items:start}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-child{border-top:2px solid var(--ink)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 0;font:700 20px/1.3 var(--display)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;font:400 28px/1 var(--body);transition:rotate .15s}
+.qa details[open] summary::after{rotate:45deg}
+.qa summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.qa p{margin:-4px 0 22px;color:var(--muted);max-width:62ch}
+@media (max-width:860px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Join ---------- */
+.join{background:var(--field);color:var(--on-field)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.join .lede{color:var(--on-field-2)}
+.phone{display:inline-block;margin:24px 0;font:800 clamp(38px,5vw,58px)/1 var(--display);text-decoration:none;color:var(--on-field)}
+.phone:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.enq{color-scheme:light;display:grid;gap:14px;padding:clamp(20px,3vw,32px);background:#fff;color:#1C2130;border-radius:18px;box-shadow:0 26px 50px -26px var(--shc)}
+.enq h3{font-size:26px;font-weight:800}
+.enq label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.enq input,.enq select,.enq textarea{width:100%;font:400 16px/1.4 var(--body);color:#1C2130;background:#F5F6FA;border:2px solid #D3D7E2;border-radius:10px;padding:11px 12px}
+.enq textarea{resize:vertical;min-height:84px}
+.enq input:focus,.enq select:focus,.enq textarea:focus{outline:3px solid #2457FF;outline-offset:1px;border-color:#1C2130}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.preview{background:#FFF4CC;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.5}
+.preview span{display:block;font-size:12.5px;font-weight:600;color:#6B5A12;margin-bottom:4px}
+.preview p{margin:0;white-space:pre-line}
+.enq .k{justify-self:start}
+@media (max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Footer and phone dock ---------- */
+footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.foot .logo{color:var(--deck-ink)}
+.foot p{color:var(--deck-muted);margin:14px 0 0;max-width:36ch}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.copy{margin-top:44px;padding-top:20px;border-top:1px solid var(--deck-line);color:var(--deck-muted);font-size:14px}
+.dock{display:none}
+@media (max-width:760px){
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px 16px;background:var(--dock);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .25s ease}
+  .dock.show{transform:none}
+  .dock .k{min-height:48px;font-size:15px;padding-inline:10px}
+  footer{padding-bottom:112px}
+}
+</style>
 </head>
-<body>
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo">Kushan <span>ICT</span></div>
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#why-choose">Why Choose</a></li>
-          <li><a href="#institutes">Institutes</a></li>
-          <li><a href="#contact" class="nav-btn">Contact</a></li>
-        </ul>
-      </nav>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kushan ICT, back to top"><span class="k k-light" aria-hidden="true"><span>K</span></span>Kushan ICT</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#how">Lessons</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#places">Classes</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="k k-tie sm wa-top" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes."><span>WhatsApp</span></a>
+    <button class="k k-light sm mode-btn" id="modeBtn" type="button" aria-label="Switch to night mode"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+    <button class="k k-light sm menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Learn ICT with Confidence</h1>
+      <p class="intro">ICT classes for Grade 6 to 11. Theory, practicals and past papers, with a tute for every lesson.</p>
+      <div class="row">
+        <a class="k k-tie" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes."><span>Message on WhatsApp</span></a>
+        <a class="k k-light" href="#places"><span>Class locations</span></a>
+      </div>
+      <p class="where">Classes at Kelaniyamulla, Koswadiya and Thuththiripitiya.</p>
     </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="badge"><span class="dot"></span>ONLINE CLASSES AVAILABLE</div>
-          <h1>
-            Learn <span class="hero-highlight">ICT with Confidence</span>
-          </h1>
-          <p>
-            Providing simple and effective ICT education for students from Grade 6 to 11
-          </p>
-          <p>
-            Focused on interactive theory, past paper discussions, unit tests, and practical sessions designed to build strong knowledge and improve exam performance
-          </p>
-
-          <div class="buttons">
-            <a href="#institutes" class="btn btn-primary">View Classes</a>
-            <a href="#contact" class="btn btn-secondary">Contact</a>
-          </div>
-
-          <div class="hero-mini-stats">
-            <div class="mini-stat">Grade 6–11 ICT</div>
-            <div class="mini-stat">O/L Preparation</div>
-            <div class="mini-stat">Practical Sessions</div>
-          </div>
-        </div>
-
-        <div class="hero-photo-wrap">
-          
-          <img src="/images/main.png" alt="Kushan ICT Teacher" class="hero-photo">
-
-          <div class="teacher-floating-card">
-            <h3>Kushan Dhananjaya</h3>
-            <p>National School Teacher</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="why-choose">
-      <div class="container">
-        <div class="section-head">
-          <h2>Classes & Learning Support</h2>
-          <p>
-            Well-structured ICT lessons designed to improve understanding, exam performance, and digital confidence.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon">💻</div>
-            <h3>Interactive Theory Lessons</h3>
-            <p>
-              Easy-to-understand explanations that help students build a strong foundation in school ICT subjects.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="icon">📝</div>
-            <h3>Past Papers & Unit Papers</h3>
-            <p>
-              Guided practice with exam questions, revision papers, and model papers to improve results step by step.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="icon">🖥️</div>
-            <h3>Practical ICT Sessions</h3>
-            <p>
-              Hands-on learning in Word, Excel, presentations, internet use, and other important computer skills.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="institutes">
-      <div class="container">
-        <div class="section-head">
-          <h2>Institutes & Class Options</h2>
-          <p>
-            Classes are available at institutes and through flexible personal learning options.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon">🏫</div>
-            <h3>Sathira Academy - Pannala</h3>
-            <p>
-              Structured ICT classes for students who need clear guidance, regular support, and confident progress.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="icon">📘</div>
-            <h3>Siyathra - Koswadiya</h3>
-            <p>
-              Supportive learning sessions for students preparing for school ICT and examinations with better understanding.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="icon">👥</div>
-            <h3>Individual or Group Classes</h3>
-            <p>
-              Flexible class options for students who prefer one-to-one attention or learning together in a small group.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <h2>Let’s Connect</h2>
-          <p>
-            Contact for class details, institute sessions, and individual or group ICT learning support.
-          </p>
-          <div class="buttons" style="justify-content:center;">
-            <a href="" class="btn btn-primary">Email Me</a>
-            <a href="https://wa.me/94767094306" class="btn btn-secondary">WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 Kushan ICT. All rights reserved.</p>
+    <div class="art">
+      <span class="k k-light bk bk-i" aria-hidden="true"><span>I</span></span>
+      <span class="k k-light bk bk-c" aria-hidden="true"><span>C</span></span>
+      <img class="me" src="images/main.png" alt="main" width="1940" height="2119" fetchpriority="high">
+      <span class="k k-light bk bk-t" aria-hidden="true"><span>T</span></span>
+      <p class="tag"><b>Kushan Dhananjaya</b><span>National School Teacher</span><span>NDIT (ICT)</span></p>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap how-grid">
+    <div class="how-intro">
+      <h2>How a lesson goes</h2>
+      <p class="lede">Every lesson follows these steps. If something isn't clear, we go over it again before moving on.</p>
+      <ul class="legend" aria-label="Flowchart symbols">
+        <li><span class="sym sym-term"></span>Start / End</li>
+        <li><span class="sym sym-proc"></span>Process</li>
+        <li><span class="sym sym-dec"></span>Decision</li>
+      </ul>
+    </div>
+    <div class="flowbox" id="flow">
+    <ol class="flow" aria-label="How a lesson goes, as a flowchart">
+      <li class="fn term">Start</li>
+      <li class="fn proc" id="fLearn"><b>Theory</b><span>I explain the lesson with examples and diagrams.</span></li>
+      <li class="fn proc"><b>Tute</b><span>Every lesson has a tute. Students write the notes in it themselves.</span></li>
+      <li class="fn proc"><b>Practical</b><span>We try it out on the computer.</span></li>
+      <li class="fn dec" id="fDec"><span class="dia" aria-hidden="true"></span><b>Understood?</b><em class="no">No</em><em class="yes">Yes</em></li>
+      <li class="fn proc"><b>Papers</b><span>Unit tests and past paper questions. We go through the answers in class.</span></li>
+      <li class="fn term">Ready for the exam</li>
+    </ol>
+    <svg class="loop" aria-hidden="true"><path id="loopPath" d=""></path><polygon id="loopHead" points=""></polygon></svg>
+    </div>
+  </div>
+</section>
+
+
+<section class="grades" id="grades">
+  <div class="wrap">
+    <h2>Grade 6 to O/L</h2>
+    <p class="lede">All lessons follow the government ICT textbook for each grade.</p>
+    <ol class="stages">
+      <li class="stage">
+        <div class="keys" aria-hidden="true"><span class="k k-dark"><small>Grade</small><span>6</span></span><span class="k k-dark"><small>Grade</small><span>7</span></span></div>
+        <h3>Grade 6 and 7</h3>
+        <p>A good start in ICT. We follow the school syllabus, with practicals on the computer.</p>
+      </li>
+      <li class="stage">
+        <div class="keys" aria-hidden="true"><span class="k k-dark"><small>Grade</small><span>8</span></span><span class="k k-dark"><small>Grade</small><span>9</span></span></div>
+        <h3>Grade 8 and 9</h3>
+        <p>The school syllabus and term test practice, to get ready for the O/L.</p>
+      </li>
+      <li class="stage">
+        <div class="keys" aria-hidden="true"><span class="k k-sun"><small>Grade</small><span>10</span></span><span class="k k-sun"><small>Grade</small><span>11</span></span></div>
+        <h3>Grade 10 and 11</h3>
+        <p>The full O/L syllabus, with unit tests and lots of past paper practice.</p>
+      </li>
+    </ol>
+    <div class="row"><a class="k k-sun" href="#join"><span>Ask about your grade</span></a></div>
+  </div>
+</section>
+
+<section class="places" id="places">
+  <div class="wrap">
+    <h2>Class locations</h2>
+    <p class="lede">Message me on WhatsApp for the class times.</p>
+    <ul>
+      <li class="place">
+        <h3>Kelaniyamulla</h3>
+        <div><b>Nenasayura</b></div>
+        <a class="k sm" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like the class times for ICT at Nenasayura, Kelaniyamulla."><span>Ask for class times</span></a>
+      </li>
+      <li class="place">
+        <h3>Koswadiya</h3>
+        <div><b>Siyathra</b></div>
+        <a class="k sm" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like the class times for ICT at Siyathra, Koswadiya."><span>Ask for class times</span></a>
+      </li>
+      <li class="place">
+        <h3>Thuththiripitiya</h3>
+        <div><b>Edunora</b></div>
+        <a class="k sm" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like the class times for ICT at Edunora, Thuththiripitiya."><span>Ask for class times</span></a>
+      </li>
+      <li class="place">
+        <h3>Personal</h3>
+        <div><b>One-to-one or small group</b></div>
+        <a class="k sm" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to ask about one-to-one or small group ICT classes."><span>Ask about personal classes</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <p class="motto">Learn today, lead tomorrow.<span class="caret" aria-hidden="true"></span></p>
+    <div>
+      <h2>About me</h2>
+      <p>I'm Kushan Dhananjaya, an ICT teacher at a national school. I teach Grade 6 to 11 students in both Sinhala and English medium, at Nenasayura, Siyathra and Edunora.</p>
+      <p>ICT is easier to learn when you see it working, so we don't stop at theory. Students try things on the computer, keep their own notes in my tutes, and practise with past papers until exam questions feel familiar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="warm" id="warmup">
+  <div class="wrap">
+    <div>
+      <h2>Quick challenge: make <span id="tgt">42</span> in binary</h2>
+      <p class="lede">Tap a key to switch it between 0 and 1. Each key is worth the number above it.</p>
+      <p class="lede">You'll learn this in Grade 8, and again for the O/L in Grade 10.</p>
+    </div>
+    <div>
+      <div class="bits" role="group" aria-label="Binary digits">
+        <div class="bit"><small>128</small><button class="k" type="button" data-v="128" aria-pressed="false" aria-label="Worth 128"><span>0</span></button></div>
+        <div class="bit"><small>64</small><button class="k" type="button" data-v="64" aria-pressed="false" aria-label="Worth 64"><span>0</span></button></div>
+        <div class="bit"><small>32</small><button class="k" type="button" data-v="32" aria-pressed="false" aria-label="Worth 32"><span>0</span></button></div>
+        <div class="bit"><small>16</small><button class="k" type="button" data-v="16" aria-pressed="false" aria-label="Worth 16"><span>0</span></button></div>
+        <div class="bit"><small>8</small><button class="k" type="button" data-v="8" aria-pressed="false" aria-label="Worth 8"><span>0</span></button></div>
+        <div class="bit"><small>4</small><button class="k" type="button" data-v="4" aria-pressed="false" aria-label="Worth 4"><span>0</span></button></div>
+        <div class="bit"><small>2</small><button class="k" type="button" data-v="2" aria-pressed="false" aria-label="Worth 2"><span>0</span></button></div>
+        <div class="bit"><small>1</small><button class="k" type="button" data-v="1" aria-pressed="false" aria-label="Worth 1"><span>0</span></button></div>
+      </div>
+      <p class="total">Total <output id="sum">0</output></p>
+      <p class="msg" id="bmsg" aria-live="polite">42 more to go.</p>
+      <div class="row">
+        <button class="k k-tie sm" type="button" id="newT"><span>New number</span></button>
+        <button class="k sm" type="button" id="clrB"><span>Clear</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Questions</h2>
+      <p class="lede">Anything else? Just WhatsApp me.</p>
+    </div>
+    <div class="qa">
+      <details open><summary>Which grades do you teach?</summary><p>Grade 6 to 11. In Grade 10 and 11 we cover the full O/L syllabus.</p></details>
+      <details><summary>Where are the classes?</summary><p>Nenasayura in Kelaniyamulla, Siyathra in Koswadiya and Edunora in Thuththiripitiya. I also take one-to-one and small group classes.</p></details>
+      <details><summary>Do students get notes?</summary><p>Yes. There's a tute for every lesson, and students fill it in during class.</p></details>
+      <details><summary>Are there practicals?</summary><p>Yes. We do the practical parts on the computer, like Word, Excel and programming.</p></details>
+      <details><summary>Is there paper practice?</summary><p>Yes. Unit tests and past paper questions, and we go through the answers in class.</p></details>
+      <details><summary>How do I find the class times and fees?</summary><p>WhatsApp or call 076 709 4306 with the student's name and grade.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div>
+      <h2>Join a class</h2>
+      <p class="lede">Send the student's name and grade on WhatsApp and ask for the class times and fees. You can also call.</p>
+      <a class="phone" href="tel:+94767094306">076 709 4306</a>
+      <div class="row">
+        <a class="k k-tie" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes."><span>Message on WhatsApp</span></a>
+        <a class="k k-light" href="tel:+94767094306"><span>Call</span></a>
+      </div>
+    </div>
+    <form class="enq" id="enq" novalidate>
+      <h3>Send a message</h3>
+      <label for="fName">Student's name<input id="fName" name="name" type="text" autocomplete="name" placeholder="Name"></label>
+      <div class="two">
+        <label for="fGrade">Grade<select id="fGrade" name="grade">
+          <option value="" selected>Select grade</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+          <option>Grade 10</option><option>Grade 11</option>
+        </select></label>
+        <label for="fClass">Class<select id="fClass" name="class">
+          <option>Nenasayura, Kelaniyamulla</option><option>Siyathra, Koswadiya</option><option>Edunora, Thuththiripitiya</option><option>One-to-one or small group</option>
+        </select></label>
+      </div>
+      <label for="fMsg">Question (optional)<textarea id="fMsg" name="message" rows="3" placeholder="Type your question"></textarea></label>
+      <div class="preview"><span>Your message</span><p id="fPrev"></p></div>
+      <a class="k k-tie" id="fSend" href="https://wa.me/94767094306"><span>Send on WhatsApp</span></a>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="k k-light" aria-hidden="true"><span>K</span></span>Kushan ICT</a>
+        <p>Learn today, lead tomorrow. ICT classes for Grade 6 to 11.</p>
+      </div>
+      <ul>
+        <li><a href="#how">Lessons</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#places">Classes</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes.">WhatsApp 076 709 4306</a></li>
+        <li><a href="tel:+94767094306">Call 076 709 4306</a></li>
+        <li>Kelaniyamulla, Koswadiya and Thuththiripitiya</li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Kushan ICT. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="k k-tie" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes."><span>WhatsApp</span></a>
+  <a class="k k-light" href="tel:+94767094306"><span>Call</span></a>
+</div>
+
+<script>
+{
+  const WA = 'https://wa.me/94767094306';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const wa = t => WA + '?text=' + encodeURIComponent(t);
+  const H = window.claude && window.claude.hot;
+  let target = 42;
+
+  // Prefilled WhatsApp links
+  $$('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); });
+
+  // Header: solid once the page scrolls, menu on small screens
+  const hdr = $('#hdr'), menuBtn = $('#menuBtn');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  menuBtn.addEventListener('click', () => {
+    const open = hdr.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    hdr.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  const closeMenu = () => { hdr.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('open')) { closeMenu(); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (hdr.classList.contains('open') && !hdr.contains(e.target)) closeMenu(); });
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  // Day / night switch
+  const modeBtn = $('#modeBtn'), themeMeta = $('meta[name="theme-color"]');
+  const showMode = m => {
+    document.documentElement.setAttribute('data-mode', m);
+    modeBtn.setAttribute('aria-label', m === 'night' ? 'Switch to day mode' : 'Switch to night mode');
+    themeMeta.setAttribute('content', m === 'night' ? '#1C2130' : '#FFD23F');
+  };
+  showMode(document.documentElement.getAttribute('data-mode') === 'night' ? 'night' : 'day');
+  modeBtn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const m = root.getAttribute('data-mode') === 'night' ? 'day' : 'night';
+    const apply = () => { showMode(m); try { localStorage.setItem('kict-mode', m); } catch (e) {} };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+    if (document.startViewTransition) {
+      // the new theme spreads out in a circle from the switch
+      const r = modeBtn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(apply);
+      vt.ready.then(() => {
+        root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(() => {});
+    } else {
+      // older browsers: fade the colours instead
+      root.classList.add('mode-anim');
+      apply();
+      setTimeout(() => root.classList.remove('mode-anim'), 500);
+    }
+  });
+
+  // Hero keycaps press when tapped, and type I-C-T once on load
+  const press = el => { el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 170); };
+  const bigKeys = $$('.bk');
+  bigKeys.forEach(b => b.addEventListener('pointerdown', () => press(b)));
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bigKeys.forEach((b, i) => setTimeout(() => press(b), 650 + i * 230));
+  }
+
+  // Phone dock appears once the hero buttons have scrolled away
+  const dock = $('.dock'), heroCta = $('.hero .row');
+  const dockObserver = new IntersectionObserver(entries => {
+    const e = entries[0];
+    dock.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+  });
+  dockObserver.observe(heroCta);
+
+  // Flowchart: draw the dashed "No" loop from the decision back to "Learn the theory"
+  const flow = $('#flow'), loopPath = $('#loopPath'), loopHead = $('#loopHead');
+  const drawLoop = () => {
+    const f = flow.getBoundingClientRect(), a = $('#fLearn').getBoundingClientRect(), d = $('#fDec').getBoundingClientRect();
+    const x1 = a.left - f.left, y1 = a.top - f.top + a.height / 2;
+    const x2 = d.left - f.left + d.width / 2 - 75, y2 = d.top - f.top + d.height / 2;
+    const xg = Math.max(8, x1 - 30);
+    loopPath.setAttribute('d', 'M' + x2 + ' ' + y2 + 'H' + xg + 'V' + y1 + 'H' + (x1 - 10));
+    loopHead.setAttribute('points', (x1 - 12) + ',' + (y1 - 6.5) + ' ' + x1 + ',' + y1 + ' ' + (x1 - 12) + ',' + (y1 + 6.5));
+  };
+  const flowObserver = new ResizeObserver(drawLoop);
+  flowObserver.observe(flow);
+
+  // Form elements
+  const fName = $('#fName'), fGrade = $('#fGrade'), fClass = $('#fClass'), fMsg = $('#fMsg'), fPrev = $('#fPrev'), fSend = $('#fSend');
+
+
+  // Binary warm-up
+  const bitKeys = $$('.bit .k');
+  const renderBits = () => {
+    let sum = 0;
+    const bin = bitKeys.map(b => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      b.firstElementChild.textContent = on ? '1' : '0';
+      if (on) sum += Number(b.dataset.v);
+      return on ? '1' : '0';
+    }).join('');
+    $('#sum').textContent = sum;
+    $('#tgt').textContent = target;
+    const m = $('#bmsg');
+    if (sum === target) { m.textContent = 'Correct! ' + target + ' in binary is ' + bin + '.'; m.className = 'msg ok'; }
+    else if (sum > target) { m.textContent = sum + ' is more than ' + target + '. Switch a key off.'; m.className = 'msg'; }
+    else { m.textContent = (target - sum) + ' more to go.'; m.className = 'msg'; }
+  };
+  bitKeys.forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    renderBits(); save();
+  }));
+  $('#newT').addEventListener('click', () => {
+    let n = target;
+    while (n === target) n = 1 + Math.floor(Math.random() * 255);
+    target = n;
+    bitKeys.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    renderBits(); save();
+  });
+  $('#clrB').addEventListener('click', () => {
+    bitKeys.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    renderBits(); save();
+  });
+
+  // WhatsApp message builder
+  function compose() {
+    const lines = ["Hello Sir, I'd like to join your classes."];
+    const name = fName.value.trim(), extra = fMsg.value.trim();
+    if (name) lines.push('Student: ' + name);
+    if (fGrade.value) lines.push('Grade: ' + fGrade.value);
+    lines.push('Class: ' + fClass.value);
+    if (extra) lines.push(extra);
+    const text = lines.join('\n');
+    fPrev.textContent = text;
+    fSend.href = wa(text);
+  }
+  [fName, fGrade, fClass, fMsg].forEach(el => el.addEventListener('input', () => { compose(); save(); }));
+  [fGrade, fClass].forEach(el => el.addEventListener('change', () => { compose(); save(); }));
+  $('#enq').addEventListener('submit', e => e.preventDefault());
+
+  // Keep what a visitor was doing if this preview reloads
+  const snap = () => ({
+    target: target,
+    bits: bitKeys.map(b => b.getAttribute('aria-pressed') === 'true'),
+    f: { n: fName.value, g: fGrade.value, c: fClass.value, m: fMsg.value }
+  });
+  function save() { if (H && H.snapshot) H.snapshot(snap); }
+  const start = data => {
+    const d = data || {};
+    if (d.target) target = d.target;
+    if (Array.isArray(d.bits)) bitKeys.forEach((b, i) => b.setAttribute('aria-pressed', String(!!d.bits[i])));
+    if (d.f) {
+      fName.value = d.f.n || '';
+      if (d.f.g) fGrade.value = d.f.g;
+      if (d.f.c) fClass.value = d.f.c;
+      fMsg.value = d.f.m || '';
+    }
+    renderBits();
+    compose();
+    save();
+  };
+  if (H && H.ready) H.ready(start); else start(H && H.data ? H.data : {});
+}
+</script>
 </body>
 </html>
