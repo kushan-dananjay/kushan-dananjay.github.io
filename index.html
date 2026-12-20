@@ -10,7 +10,10 @@
 <meta property="og:title" content="Kushan ICT | Learn ICT with confidence">
 <meta property="og:description" content="ICT classes for Grade 6 to 11 in Kelaniyamulla, Koswadiya and Thuththiripitiya.">
 <meta property="og:url" content="https://kushanict.com/">
-<meta property="og:image" content="https://kushanict.com/images/main.png">
+<meta property="og:image" content="https://kushanict.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kushan ICT, ICT classes for Grade 6 to 11">
 <meta name="theme-color" content="#FFD23F">
 <script>(function(){var m;try{m=localStorage.getItem("kict-mode")}catch(e){}if(m!=="day"&&m!=="night"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-mode",m)})();</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
@@ -21,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Kushan ICT","url":"https://kushanict.com/","telephone":"+94767094306","description":"ICT classes for Grade 6 to 11, in Kelaniyamulla, Koswadiya and Thuththiripitiya.","areaServed":["Kelaniyamulla","Koswadiya","Thuththiripitiya"],"founder":{"@type":"Person","name":"Kushan Dhananjaya","jobTitle":"National School Teacher"}}
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Kushan ICT","url":"https://kushanict.com/","telephone":"+94767094306","email":"info@kushanict.com","description":"ICT classes for Grade 6 to 11, in Kelaniyamulla, Koswadiya and Thuththiripitiya.","areaServed":["Kelaniyamulla","Koswadiya","Thuththiripitiya"],"founder":{"@type":"Person","name":"Kushan Dhananjaya","jobTitle":"National School Teacher"}}
 </script>
 <style>
 /* ---------- Tokens: Day = sunshine yellow with tie-red keys; Night = navy with yellow keys ---------- */
@@ -61,6 +64,7 @@ h1,h2,h3{margin:0;font-family:var(--display);line-height:1.05}
 section{padding:clamp(60px,8vw,104px) 0}
 h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:14px}
 .lede{font-size:17px;color:var(--muted);max-width:60ch;margin:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
 .skip:focus{left:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -90,7 +94,7 @@ h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:14px}
 .hdr.scrolled{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:70px}
 .logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font:800 23px/1 var(--display);white-space:nowrap}
-.logo .k{min-height:38px;width:38px;padding:0 0 5px;font-size:18px;border-radius:9px;box-shadow:0 3px 0 var(--ke),0 7px 10px -6px rgba(14,18,30,.5);cursor:inherit}
+.logo .k{flex:none;min-height:38px;width:38px;padding:0 0 5px;font-size:18px;border-radius:9px;box-shadow:0 3px 0 var(--ke),0 7px 10px -6px rgba(14,18,30,.5);cursor:inherit}
 .logo .k::before{inset:2px 3px 6px;border-radius:7px}
 .nav{margin-left:auto}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
@@ -105,6 +109,7 @@ h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:14px}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .mode-anim,.mode-anim *,.mode-anim *::before,.mode-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease,fill .45s ease,stroke .45s ease!important}
 @media (max-width:920px){
+  .hdr .wrap{gap:12px}
   .menu-btn{display:inline-flex}
   .mode-btn{margin-left:auto}
   .nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--bg);box-shadow:0 1px 0 var(--line),0 18px 30px -18px rgba(0,0,0,.35);display:none}
@@ -113,6 +118,12 @@ h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:14px}
   .nav a{display:block;padding:13px 0;color:var(--ink);font-size:17px;border-bottom:1px solid var(--line)}
   .nav li:last-child a{border-bottom:0}
   .hdr .wa-top{display:none}
+}
+@media (max-width:370px){
+  .hdr .wrap{gap:8px}
+  .logo{font-size:19px;gap:8px}
+  .logo .k{width:34px;min-height:34px;font-size:16px}
+  .k.sm.menu-btn{padding-inline:12px}
 }
 
 /* ---------- Hero: a tuition-class poster built from keycaps ---------- */
@@ -242,6 +253,8 @@ h2{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-bottom:14px}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .join .lede{color:var(--on-field-2)}
 .phone{display:inline-block;margin:24px 0;font:800 clamp(38px,5vw,58px)/1 var(--display);text-decoration:none;color:var(--on-field)}
+.mail{margin:12px 0 0;color:var(--on-field-2)}
+.mail a{display:inline-block;padding:10px 0;color:var(--on-field);font-weight:600;text-underline-offset:4px}
 .phone:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .enq{color-scheme:light;display:grid;gap:14px;padding:clamp(20px,3vw,32px);background:#fff;color:#1C2130;border-radius:18px;box-shadow:0 26px 50px -26px var(--shc)}
 .enq h3{font-size:26px;font-weight:800}
@@ -281,7 +294,7 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Kushan ICT, back to top"><span class="k k-light" aria-hidden="true"><span>K</span></span>Kushan ICT</a>
+    <a class="logo" href="#top"><span class="k k-light" aria-hidden="true"><span>K</span></span>Kushan ICT</a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
         <li><a href="#how">Lessons</a></li>
@@ -312,7 +325,7 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
     <div class="art">
       <span class="k k-light bk bk-i" aria-hidden="true"><span>I</span></span>
       <span class="k k-light bk bk-c" aria-hidden="true"><span>C</span></span>
-      <img class="me" src="images/main.png" alt="main" width="1940" height="2119" fetchpriority="high">
+      <picture><source srcset="images/main.webp" type="image/webp"><img class="me" src="images/main.png" alt="main" width="1940" height="2119" fetchpriority="high"></picture>
       <span class="k k-light bk bk-t" aria-hidden="true"><span>T</span></span>
       <p class="tag"><b>Kushan Dhananjaya</b><span>National School Teacher</span><span>NDIT (ICT)</span></p>
     </div>
@@ -420,14 +433,14 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
     </div>
     <div>
       <div class="bits" role="group" aria-label="Binary digits">
-        <div class="bit"><small>128</small><button class="k" type="button" data-v="128" aria-pressed="false" aria-label="Worth 128"><span>0</span></button></div>
-        <div class="bit"><small>64</small><button class="k" type="button" data-v="64" aria-pressed="false" aria-label="Worth 64"><span>0</span></button></div>
-        <div class="bit"><small>32</small><button class="k" type="button" data-v="32" aria-pressed="false" aria-label="Worth 32"><span>0</span></button></div>
-        <div class="bit"><small>16</small><button class="k" type="button" data-v="16" aria-pressed="false" aria-label="Worth 16"><span>0</span></button></div>
-        <div class="bit"><small>8</small><button class="k" type="button" data-v="8" aria-pressed="false" aria-label="Worth 8"><span>0</span></button></div>
-        <div class="bit"><small>4</small><button class="k" type="button" data-v="4" aria-pressed="false" aria-label="Worth 4"><span>0</span></button></div>
-        <div class="bit"><small>2</small><button class="k" type="button" data-v="2" aria-pressed="false" aria-label="Worth 2"><span>0</span></button></div>
-        <div class="bit"><small>1</small><button class="k" type="button" data-v="1" aria-pressed="false" aria-label="Worth 1"><span>0</span></button></div>
+        <div class="bit"><small>128</small><button class="k" type="button" data-v="128" aria-pressed="false"><span>0</span><span class="sr"> (worth 128)</span></button></div>
+        <div class="bit"><small>64</small><button class="k" type="button" data-v="64" aria-pressed="false"><span>0</span><span class="sr"> (worth 64)</span></button></div>
+        <div class="bit"><small>32</small><button class="k" type="button" data-v="32" aria-pressed="false"><span>0</span><span class="sr"> (worth 32)</span></button></div>
+        <div class="bit"><small>16</small><button class="k" type="button" data-v="16" aria-pressed="false"><span>0</span><span class="sr"> (worth 16)</span></button></div>
+        <div class="bit"><small>8</small><button class="k" type="button" data-v="8" aria-pressed="false"><span>0</span><span class="sr"> (worth 8)</span></button></div>
+        <div class="bit"><small>4</small><button class="k" type="button" data-v="4" aria-pressed="false"><span>0</span><span class="sr"> (worth 4)</span></button></div>
+        <div class="bit"><small>2</small><button class="k" type="button" data-v="2" aria-pressed="false"><span>0</span><span class="sr"> (worth 2)</span></button></div>
+        <div class="bit"><small>1</small><button class="k" type="button" data-v="1" aria-pressed="false"><span>0</span><span class="sr"> (worth 1)</span></button></div>
       </div>
       <p class="total">Total <output id="sum">0</output></p>
       <p class="msg" id="bmsg" aria-live="polite">42 more to go.</p>
@@ -451,7 +464,7 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
       <details><summary>Do students get notes?</summary><p>Yes. There's a tute for every lesson, and students fill it in during class.</p></details>
       <details><summary>Are there practicals?</summary><p>Yes. We do the practical parts on the computer, like Word, Excel and programming.</p></details>
       <details><summary>Is there paper practice?</summary><p>Yes. Unit tests and past paper questions, and we go through the answers in class.</p></details>
-      <details><summary>How do I find the class times and fees?</summary><p>WhatsApp or call 076 709 4306 with the student's name and grade.</p></details>
+      <details><summary>How do I find the class times and fees?</summary><p>WhatsApp or call 076&nbsp;709&nbsp;4306 with the student's name and grade. You can also email info@kushanict.com.</p></details>
     </div>
   </div>
 </section>
@@ -461,25 +474,26 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
     <div>
       <h2>Join a class</h2>
       <p class="lede">Send the student's name and grade on WhatsApp and ask for the class times and fees. You can also call.</p>
-      <a class="phone" href="tel:+94767094306">076 709 4306</a>
+      <a class="phone" href="tel:+94767094306">076&nbsp;709&nbsp;4306</a>
       <div class="row">
         <a class="k k-tie" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes."><span>Message on WhatsApp</span></a>
         <a class="k k-light" href="tel:+94767094306"><span>Call</span></a>
       </div>
+      <p class="mail">Or email <a href="mailto:info@kushanict.com">info@kushanict.com</a></p>
     </div>
     <form class="enq" id="enq" novalidate>
       <h3>Send a message</h3>
-      <label for="fName">Student's name<input id="fName" name="name" type="text" autocomplete="name" placeholder="Name"></label>
+      <label>Student's name<input id="fName" name="name" type="text" autocomplete="name" placeholder="Name"></label>
       <div class="two">
-        <label for="fGrade">Grade<select id="fGrade" name="grade">
+        <label>Grade<select id="fGrade" name="grade">
           <option value="" selected>Select grade</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
           <option>Grade 10</option><option>Grade 11</option>
         </select></label>
-        <label for="fClass">Class<select id="fClass" name="class">
+        <label>Class<select id="fClass" name="class">
           <option>Nenasayura, Kelaniyamulla</option><option>Siyathra, Koswadiya</option><option>Edunora, Thuththiripitiya</option><option>One-to-one or small group</option>
         </select></label>
       </div>
-      <label for="fMsg">Question (optional)<textarea id="fMsg" name="message" rows="3" placeholder="Type your question"></textarea></label>
+      <label>Question (optional)<textarea id="fMsg" name="message" rows="3" placeholder="Type your question"></textarea></label>
       <div class="preview"><span>Your message</span><p id="fPrev"></p></div>
       <a class="k k-tie" id="fSend" href="https://wa.me/94767094306"><span>Send on WhatsApp</span></a>
     </form>
@@ -502,8 +516,9 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <ul>
-        <li><a href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes.">WhatsApp 076 709 4306</a></li>
-        <li><a href="tel:+94767094306">Call 076 709 4306</a></li>
+        <li><a href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes.">WhatsApp 076&nbsp;709&nbsp;4306</a></li>
+        <li><a href="tel:+94767094306">Call 076&nbsp;709&nbsp;4306</a></li>
+        <li><a href="mailto:info@kushanict.com">info@kushanict.com</a></li>
         <li>Kelaniyamulla, Koswadiya and Thuththiripitiya</li>
       </ul>
     </div>
@@ -511,10 +526,10 @@ footer{background:var(--deck);color:var(--deck-ink);padding:60px 0 36px}
   </div>
 </footer>
 
-<div class="dock">
+<nav class="dock" aria-label="Quick contact">
   <a class="k k-tie" href="https://wa.me/94767094306" data-wa="Hello Sir, I'd like to know about your ICT classes."><span>WhatsApp</span></a>
   <a class="k k-light" href="tel:+94767094306"><span>Call</span></a>
-</div>
+</nav>
 
 <script>
 {
