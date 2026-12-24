@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pascal Pad | Free offline Pascal compiler for Windows</title>
+<meta name="description" content="Write a Pascal program, press Run and see the output beside it. One small file for Windows that works without internet and explains mistakes in Sinhala or English.">
+<link rel="canonical" href="https://kushanict.com/pascalpad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pascal Pad">
+<meta property="og:title" content="Pascal Pad | Free offline Pascal compiler for Windows">
+<meta property="og:description" content="One small file that works without internet and explains mistakes in Sinhala or English.">
+<meta property="og:url" content="https://kushanict.com/pascalpad/">
+<meta property="og:image" content="https://kushanict.com/pascalpad/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pascal Pad on an outdoor screen in a village under a full moon, with students watching">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070D2B">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<script>
+/* Phone or computer? Phones get "send it to my PC" in place of the Windows download. */
+document.documentElement.classList.add("js");
+if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("phone");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Maname&family=Yaldevi:wght@400..700&display=swap">
+<style>
+/* ---------- night, morning, day: one page, one village ---------- */
+:root {
+  --night: #070D2B; --ink: #14204F; --blue: #1E2F9E; --sun: #FFCF33; --dim: #B6C4F0; --soft: #3B4877; --day: #FFFFFF; --mist: #E8F0FC; --peach: #FFE2C6; --line: #C9D6EE; --red: #C4253B;
+  --id: #1A2140; --kw: #1E2F9E; --fn: #0B7285; --st: #B0411A; --nu: #7A2E8E;
+  --head: "Maname", "Abhaya Libre", Georgia, "Noto Serif Sinhala", serif;
+  --body: "Yaldevi", system-ui, -apple-system, "Segoe UI", Roboto, "Nirmala UI", "Noto Sans Sinhala", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; } * { min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--night); }
+body { margin: 0; background: var(--day); color: var(--ink); font: 460 19px/1.55 var(--body); overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 400; font-variant-ligatures: no-common-ligatures; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: clamp(35px, 4.2vw, 56px); letter-spacing: -.01em; margin: -.14em 0 .38em; }
+h3 { font-size: 28px; padding-bottom: .1em; }
+p { margin: 0; text-wrap: pretty; }
+code, pre, kbd { font-family: var(--mono); }
+code { font-size: .9em; }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.lede { margin-top: 0; max-width: 58ch; font-size: 21px; line-height: 1.5; }
+.row { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 99; padding: 10px 14px; background: #FFFFFF; color: var(--ink); }
+.skip:focus { left: 8px; }
+.only-phone, .phone .only-pc { display: none; }
+.phone .only-phone { display: block; }
+.phone .row.only-phone { display: flex; }
+:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; box-shadow: 0 0 0 7px var(--blue); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 56px; padding: 6px 28px 7px 24px; border: 0; border-radius: 11px; background: var(--sun); color: var(--ink); font: 700 20px/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #FFDD6B; }
+.btn svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn.line { background: none; box-shadow: inset 0 0 0 2px currentColor; color: inherit; padding-inline: 24px; }
+.btn.line:hover { background: rgba(255,255,255,.14); }
+.link { font-weight: 600; }
+.link:hover { text-decoration-color: var(--sun); }
+
+/* ---------- header ---------- */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 40; color: #FFFFFF; transition: background-color .25s; }
+.hdr.on { background: var(--night); }
+.hdr .wrap { display: flex; align-items: center; gap: 34px; height: 66px; }
+.logo { display: flex; align-items: center; gap: 12px; height: 36px; font: 400 26px/27px var(--head); text-decoration: none; white-space: nowrap; }
+.logo svg { flex: none; width: 36px; height: 36px; } .logo span { transform: translateY(-4px); }
+.hdr nav { margin-left: auto; }
+.hdr ul { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.hdr nav a { display: block; padding: 10px 0; font-weight: 600; font-size: 18px; text-decoration: none; }
+.hdr nav a:hover { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; }
+.hdr .btn { min-height: 44px; padding: 4px 20px 5px 16px; font-size: 18px; border-radius: 9px; display: none; }
+.hdr.past .btn { display: inline-flex; }
+@media (max-width: 860px) { .hdr nav { display: none; } .hdr .btn { margin-left: auto; } }
+@media (max-width: 420px) { .hdr .btn { padding-inline: 14px; } .hdr .btn svg { display: none; } }
+
+/* ---------- first screen: everything is placed in units of the painting ---------- */
+.hero { --u: clamp(.74px, min(100vw / 1440, 100svh / 866), 1.36px); --c: 720; position: relative; height: clamp(860 * var(--u), 100svh, 960 * var(--u)); overflow: clip; color: #FFFFFF;
+  background: linear-gradient(to top, #82ACE6 calc(215 * var(--u)), #4672CE calc(330 * var(--u)), #1D3A98 calc(478 * var(--u)), #0C1A5A calc(660 * var(--u)), #050A2A calc(880 * var(--u))); }
+@media (min-aspect-ratio: 5/2) { .hero { --u: max(100vw / 2540, clamp(.74px, 100svh / 860, 1.36px)); } }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; }
+.scene > img:not(.moon) { position: absolute; left: calc((-560 - var(--c)) * var(--u)); bottom: 0; width: calc(2560 * var(--u)); height: calc(640 * var(--u)); max-width: none; pointer-events: none; user-select: none; }
+.moon { position: absolute; left: calc((1150 - 240 - var(--c)) * var(--u)); bottom: calc((714 - 190) * var(--u)); width: calc(480 * var(--u)); height: calc(380 * var(--u)); max-width: none; pointer-events: none; }
+.falls { position: absolute; inset: 0 0 auto; height: 66%; overflow: hidden; pointer-events: none; }
+.falls i { position: absolute; width: var(--l); height: 2.4px; border-radius: 2px; background: linear-gradient(90deg, #FFFFFF, rgba(198, 219, 255, .8) 10%, rgba(160, 190, 255, 0)); opacity: 0; animation: fall 1s cubic-bezier(.25, .2, .6, 1) both; animation-delay: calc(var(--r) * 130ms); }
+.falls i::before { content: ""; position: absolute; left: -5px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: radial-gradient(#FFFFFF 18%, rgba(200, 220, 255, .55) 38%, transparent 70%); }
+@keyframes fall { from { opacity: 0; transform: rotate(-24deg) translateX(0) scaleX(.2); } 16% { opacity: 1; } 65% { opacity: .95; } to { opacity: 0; transform: rotate(-24deg) translateX(calc(var(--l) * -2)) scaleX(1); } }
+
+.screen { position: absolute; left: calc((1010 - var(--w) / 2 - var(--c)) * var(--u)); bottom: calc(150 * var(--u)); --w: 700; width: calc(var(--w) * var(--u)); }
+.screen::before, .screen::after { content: ""; position: absolute; top: calc(-40 * var(--u)); bottom: calc(-54 * var(--u)); left: calc(-31 * var(--u)); width: calc(8 * var(--u)); border-radius: calc(4 * var(--u)); background: linear-gradient(90deg, #0F1540, #39427E 58%, #7C8FD0); }
+.screen::after { left: auto; right: calc(-31 * var(--u)); transform: scaleX(-1); }
+.ropes { position: absolute; inset: calc(-40 * var(--u)) calc(-31 * var(--u)); width: auto; height: auto; }
+.cloth { position: relative; padding: calc(9 * var(--u)); margin: calc(-9 * var(--u)); background: #EDF2FF; box-shadow: 0 0 calc(56 * var(--u)) calc(6 * var(--u)) rgba(150, 185, 255, .46), 0 0 calc(190 * var(--u)) calc(50 * var(--u)) rgba(96, 144, 255, .30); }
+.app { position: relative; container-type: inline-size; aspect-ratio: 2000 / 1250; overflow: hidden; background: #101638; font-family: var(--mono); }
+.app > * { position: absolute; }
+.app .shot { inset: 0; width: 100%; height: 100%; }
+.app .out { left: 50.05%; right: 0; top: 8.96%; bottom: 4.8%; margin: 0; padding: 1.18cqw 0 0 2.12cqw; overflow: hidden; background: #101638; color: #FFDD55; font: 400 2.2cqw/2.85cqw var(--mono); letter-spacing: -.02cqw; white-space: pre; }
+.app .idle { left: 50%; top: 8.96%; width: 50%; height: 91.04%; visibility: hidden; }
+.wait .app .idle { visibility: visible; }
+.play .app .out span { animation: line .01s both; animation-delay: calc(var(--r) * 130ms); }
+@keyframes line { from { visibility: hidden; } to { visibility: visible; } }
+.app .run { left: 51.2%; top: 1.28%; width: 12.2%; height: 6.4%; padding: 0; border: 0; border-radius: .7cqw; background: none; cursor: pointer; }
+.app .run:hover { background: rgba(255, 255, 255, .28); }
+.wait .app .run { animation: ask 1.3s ease-in-out infinite; }
+@keyframes ask { 50% { box-shadow: 0 0 0 .55cqw rgba(255, 207, 51, .45); } }
+.app .edit { left: 26.45%; top: 36.68%; width: 20cqw; height: 5.28%; display: flex; align-items: center; background: #FFFFFF; font: 700 2.2cqw/1 var(--mono); letter-spacing: -.02cqw; color: var(--kw); white-space: pre; }
+.num { width: calc(var(--d, 1) * 1ch + .9cqw); height: 2.9cqw; padding: 0; border: 0; border-radius: .4cqw; background: #FFEFB0; box-shadow: 0 0 0 .16cqw #E9B200; color: var(--nu); font: 400 1em/1 var(--mono); letter-spacing: inherit; text-align: center; }
+.num:focus { outline: none; box-shadow: 0 0 0 .34cqw var(--blue); background: #FFFFFF; }
+.tip { position: absolute; left: calc((416 - var(--c)) * var(--u)); bottom: calc(306 * var(--u)); width: calc(142 * var(--u)); font: 400 max(16px, 21 * var(--u))/1.18 var(--head); text-align: right; }
+.tip svg { position: absolute; left: calc(100% + 4 * var(--u)); top: calc(22 * var(--u)); width: calc(26 * var(--u)); overflow: visible; fill: none; stroke: #FFFFFF; stroke-width: 1.6; stroke-linecap: round; }
+
+.say { position: absolute; z-index: 2; left: max(20px, 50% - 620px); right: calc(50% + 100 * var(--u)); top: calc(100% - 784 * var(--u)); }
+.hero h1 { width: calc(50vw + 172 * var(--u) - max(20px, 50vw - 620px)); font-size: calc(65 * var(--u)); line-height: 1.05; letter-spacing: -.012em; }
+.say p { max-width: 27em; margin-top: calc(31 * var(--u)); font-size: max(17px, 21 * var(--u)); line-height: 1.45; }
+.say .row { margin-top: calc(24 * var(--u)); }
+.say .btn { min-height: max(50px, 58 * var(--u)); }
+.say .fine { margin-top: calc(16 * var(--u)); font-size: max(16px, 17 * var(--u)); }
+.card { display: none; }
+
+@media (max-width: 1023px) {                        /* tablets: words first, the painting below */
+  .hero { --u: calc(100vw / 1000); --c: 958; height: auto; padding-top: 98px; background: linear-gradient(to top, #82ACE6 calc(215 * var(--u)), #4672CE calc(330 * var(--u)), #1D3A98 calc(478 * var(--u)), #0C1A5A calc(700 * var(--u)), #050A2A calc(1000 * var(--u))); }
+  .say { position: relative; left: auto; right: auto; top: auto; width: min(1240px, 100% - 40px); margin-inline: auto; }
+  .hero h1 { width: auto; font-size: clamp(38px, 7.4vw, 66px); }
+  .tip { left: calc(20px - 50vw); bottom: calc(656 * var(--u)); width: auto; font-size: clamp(19px, 2.6vw, 25px); text-align: left; white-space: nowrap; } .tip svg { display: none; }
+  .say p { font-size: 20px; margin-top: 25px; } .say .row { margin-top: 24px; } .say .fine { font-size: 17px; margin-top: 16px; } .say .btn { min-height: 56px; }
+  .scene { position: relative; height: calc(806 * var(--u)); }
+}
+@media (max-width: 700px) {                         /* phones: the screen shows only the output, the program comes after it */
+  .hero { --u: calc(100vw / 760); --c: 936; padding-top: 92px; } .hero h1 { font-size: clamp(30px, 9.9vw, 66px); }
+  .screen { --w: 540; }
+  .app .shot, .app .run, .app .edit, .app .idle, .tip { display: none; }
+  .app .out { inset: 0; font-size: min(4.7cqw, 42cqw / var(--n, 7)); line-height: min(6.7cqw, 54cqw / var(--n, 7)); letter-spacing: 0; padding: calc((62.5cqw - 1lh * var(--n, 7)) / 2 + .2em) 0 0 calc(50cqw - 9.3em); }
+  .moon { left: calc((1168 - 240 - var(--c)) * var(--u)); bottom: calc((640 - 190) * var(--u)); }
+  .scene { height: calc(746 * var(--u)); }
+  .card { display: block; position: relative; margin-top: -1px; padding: 22px 0 8px; background: #050A20; }
+  .card p { margin-bottom: 12px; font: 400 24px/1.2 var(--head); }
+  .card pre { margin: 0; padding: 14px 0 16px; border-radius: 10px 10px 0 0; background: linear-gradient(90deg, #F4F6FC 0 36px, #FFFFFF 0); color: var(--id); font-size: 15px; line-height: 24px; overflow-x: auto; }
+  .card .ln::before { width: 36px; padding-right: 9px; }
+  .card .num { width: calc(var(--d, 1) * 1ch + 20px); height: 32px; margin: -6px 0; border-radius: 6px; font-size: 16px; box-shadow: 0 0 0 1.5px #E9B200; }
+  .card .num:focus { box-shadow: 0 0 0 3px var(--blue); }
+  .card .btn { width: 100%; border-radius: 0 0 10px 10px; }
+}
+
+/* the program text */
+.ln { display: block; white-space: pre; }
+.ln::before { content: attr(data-n); display: inline-block; width: 44px; padding-right: 13px; color: #6F7CA6; text-align: right; }
+.ln > span { padding-left: 9px; }
+.kw { color: var(--kw); font-weight: 700; } .fn { color: var(--fn); } .st { color: var(--st); } .nu { color: var(--nu); }
+
+/* ---------- late at night: mistakes ---------- */
+.late { position: relative; background: linear-gradient(#040817, var(--night) 200px); color: #FFFFFF; overflow: clip; }
+.late .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: clamp(40px, 5vw, 72px) 0 clamp(20px, 3vw, 40px); }
+.late .pic { width: 122%; height: auto; max-width: none; margin-left: -22%; }
+.late .lede { color: var(--dim); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px 6px; margin-top: 28px; }
+.tabs button { flex: 1 1 auto; min-height: 48px; padding: 8px 16px 9px; border: 0; border-radius: 10px 10px 0 0; background: #1B2760; color: #FFFFFF; font: 600 18px/1.2 var(--body); cursor: pointer; }
+.tabs button:hover { background: #2A3A86; }
+.tabs button[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); }
+.sheet { border-radius: 0 0 12px 12px; overflow: hidden; background: #101638; }
+.pas { margin: 0; padding: 15px 0 16px; min-height: 314px; background: linear-gradient(90deg, #F4F6FC 0 44px, #FFFFFF 0); color: var(--id); font-size: 16px; line-height: 28px; overflow-x: auto; }
+.pas .ln { width: max-content; min-width: 100%; }
+.pas .bad { background: linear-gradient(90deg, #FBE3E8 0 41px, var(--red) 0 44px, #FDE7EA 0); }
+.pas u { text-decoration: underline 1.6px var(--red); text-underline-offset: 5px; }
+.msg { min-height: 146px; padding: 17px 20px 19px; background: var(--red); font-size: 20px; line-height: 1.4; }
+.msg small { display: block; margin-bottom: 3px; font-size: 16px; }
+.msg strong { display: block; font-weight: 700; } .msg span { display: block; }
+.msg code { padding: 1px 6px 2px; border-radius: 5px; background: #97162B; font-size: .88em; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 9px 9px 9px 20px; background: #18204C; font-size: 17px; }
+.lang { display: flex; gap: 4px; padding: 4px; border-radius: 9px; background: #0A1030; }
+.lang button { min-height: 44px; padding: 5px 16px 6px; border: 0; border-radius: 6px; background: none; color: #FFFFFF; font: 600 17px/1.2 var(--body); cursor: pointer; }
+.lang button:hover { background: #2A3A86; }
+.lang button[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); }
+.late .si { display: none; } .late .in-si .si { display: block; } .late .in-si .en { display: none; }
+.after { margin-top: 18px; color: var(--dim); font-size: 18px; }
+@media (min-width: 1024px) and (max-width: 1200px) { .tabs button { flex-basis: calc(50% - 3px); } }
+@media (max-width: 1023px) { .late .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .late .pic { width: min(760px, 116%); margin: -10px 0 -30px -8%; justify-self: center; } }
+@media (max-width: 700px) { .late .pic { width: 124%; margin-left: -12%; } .pas { min-height: 0; font-size: 15px; line-height: 26px; } .tabs button { flex-basis: calc(50% - 3px); padding-inline: 8px; } .foot { padding-left: 16px; } .msg { padding-inline: 16px; min-height: 146px; } }
+
+/* ---------- morning ---------- */
+.dawn { --v: clamp(.86px, 100vw / 1440, 1.5px); --o: 720; position: relative; height: calc(860 * var(--v)); overflow: clip; background: linear-gradient(var(--night), #152C74 calc(100% - 742 * var(--v))); color: #FFFFFF; }
+.dawn img { position: absolute; left: calc(50% + (-560 - var(--o)) * var(--v)); bottom: 0; width: calc(2560 * var(--v)); height: calc(760 * var(--v)); max-width: none; }
+.dawn .wrap { position: relative; padding-top: calc(66 * var(--v)); }
+.dawn .lede { max-width: 33em; }
+kbd { display: inline-block; padding: 0 9px 1px; border-radius: 6px; background: var(--night); color: #FFFFFF; font-size: .84em; font-weight: 700; line-height: 1.4; }
+@media (min-width: 2160px) { .dawn { --v: calc(100vw / 1440); } }
+@media (max-width: 1023px) { .dawn { --v: clamp(.62px, 100vw / 1000, .95px); --o: 1090; height: auto; padding-bottom: calc(640 * var(--v)); background: linear-gradient(var(--night), #152C74 calc(100% - 742 * var(--v))); } .dawn .wrap { padding-top: 40px; } }
+
+/* ---------- day: ready programs ---------- */
+.ex { padding: clamp(60px, 7vw, 100px) 0; background: var(--mist); }
+.ex .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 30px 60px; }
+.ex .lede { color: var(--soft); }
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 34px; margin: 6px 0 0; }
+.list dt { padding-bottom: 9px; border-bottom: 2px solid var(--ink); font: 400 25px/1.15 var(--head); font-variant-ligatures: no-common-ligatures; text-wrap: balance; }
+.list div { display: flex; flex-direction: column; justify-content: flex-start; }
+.list dd { margin: 0; padding: 8px 0 0 23px; position: relative; line-height: 1.4; }
+.list dt + dd { padding-top: 13px; }
+.list dd::before { content: "*"; position: absolute; left: 1px; margin-top: 3px; color: #A86A00; font: 700 22px/1.1 var(--mono); }
+@media (max-width: 1023px) { .ex .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } }
+@media (max-width: 480px) { .list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- day: a strip of film ---------- */
+.reel { padding: clamp(60px, 7vw, 100px) 0 0; }
+.film { display: flex; margin-top: 34px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.film > i, .frame { background: #2B1D18 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='34'%3E%3Crect x='8' y='10' width='15' height='13' rx='3.5' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 31px 34px repeat-x; }
+.film > i { background-position: 100% 0; flex: 1 0 max(20px, 50vw - 620px); align-self: flex-start; height: calc(var(--h) + 68px); position: relative; }
+.film > i::after, .frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: inherit; }
+.film { --f: 310px; --h: calc((var(--f) - 12px) * .625); }
+.film figure { flex: 0 0 var(--f); margin: 0; scroll-snap-align: center; }
+.frame { position: relative; height: calc(var(--h) + 68px); padding: 34px 6px; }
+.frame > * { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 226, 198, .30); }
+.film figcaption { padding: 22px 22px 6px 6px; }
+.film figcaption p { margin-top: 7px; color: var(--soft); }
+.film h3 { font-size: 26px; }
+.con { container-type: inline-size; display: flex; flex-direction: column; background: #0C0C0C; color: #CFCFCF; overflow: hidden; }
+.con b { flex: none; padding: 2.4cqw 3.4cqw 2.6cqw; background: #2B2B2B; font: 400 max(12px, 4cqw)/1 var(--body); }
+.con pre { margin: 0; padding: 2.4cqw 0 0 1.4cqw; height: calc(13.68em + 2.4cqw); overflow: hidden; font-size: 3.55cqw; line-height: 1.52; }
+@media (max-width: 400px) { .film { --f: 279px; } }
+
+/* ---------- day: colours ---------- */
+.look { padding: clamp(60px, 7vw, 100px) 0; }
+.look .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 34px 60px; align-items: center; }
+.look .lede { color: var(--soft); }
+.look .view { width: 100%; height: auto; aspect-ratio: 1.6; border-radius: 12px; box-shadow: 0 0 0 1px rgba(20, 32, 79, .22), 0 26px 60px -18px rgba(20, 32, 79, .42); }
+.pots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.pots button { display: flex; align-items: center; gap: 10px; white-space: nowrap; min-height: 56px; padding: 7px 12px 7px 8px; border: 2px solid var(--line); border-radius: 11px; background: #FFFFFF; color: var(--ink); font: 600 18px/1.2 var(--body); text-align: left; cursor: pointer; }
+.pots button:hover { border-color: #8EA2D8; }
+.pots button[aria-pressed="true"] { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.pots i { flex: none; width: 45px; height: 33px; border-radius: 5px; box-shadow: 0 0 0 1px rgba(20, 32, 79, .3); background: linear-gradient(var(--t) 9px, transparent 0), linear-gradient(90deg, var(--a) 50%, var(--b) 0); }
+@media (max-width: 1239px) { .look .wrap { grid-template-columns: minmax(0, 1fr); } .pots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pots button { font-size: 17px; gap: 10px; padding-right: 6px; white-space: normal; } .pots i { width: 40px; height: 31px; } }
+
+/* ---------- four steps ---------- */
+.inst { padding: clamp(60px, 7vw, 100px) 0; background: var(--peach); }
+.inst .top { display: flex; flex-wrap: wrap; gap: 24px 60px; align-items: flex-end; justify-content: space-between; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 26px; margin: 44px 0 0; padding: 0; list-style: none; }
+.steps .view { display: grid; place-items: center; height: 176px; border-radius: 12px; background: #FFFFFF; font-size: 16px; color: #1A1A1A; }
+.steps h3 { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
+.steps h3 b { font-weight: 400; font-size: 52px; line-height: .8; color: #A33E12; }
+.steps p { margin-top: 9px; line-height: 1.45; }
+.file { display: grid; justify-items: center; gap: 9px; padding: 14px 20px 12px; border-radius: 6px; font-family: "Segoe UI", var(--body); }
+.file.sel { background: #D9EBFB; }
+.file svg { width: 62px; height: 62px; }
+.ctx { width: 178px; padding: 6px; border-radius: 9px; background: #F8F8FA; box-shadow: 0 0 0 1px #C9C9D2, 0 10px 24px -8px rgba(0, 0, 0, .34); font-family: "Segoe UI", var(--body); font-size: 15px; }
+.ctx span { display: block; padding: 5px 12px 6px; border-radius: 5px; } .ctx .on { background: #1E5FBF; color: #FFFFFF; }
+.guard { width: 212px; padding: 15px 16px 14px; background: #0A5BA8; color: #FFFFFF; font: 14px/1.45 "Segoe UI", var(--body); }
+.guard b { display: block; margin-bottom: 9px; font-weight: 600; font-size: 15.5px; } .guard u { display: block; } .guard i { display: block; width: fit-content; margin: 13px 0 0 auto; padding: 4px 13px 5px; background: rgba(255, 255, 255, .24); font-style: normal; }
+.started { width: fit-content; margin-top: 26px; padding: 13px 20px 14px; border-radius: 10px; background: var(--ink); color: #FFFFFF; font-weight: 600; }
+.inst .fine { font-size: 18px; } .inst .btn { background: var(--ink); color: #FFFFFF; } .inst .btn:hover { background: #22337A; }
+@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+
+/* ---------- questions ---------- */
+.know { padding: clamp(60px, 7vw, 100px) 0; }
+.know .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 56px 76px; }
+.know h3 { margin: 26px 0 8px; font: 700 20px/1.3 var(--body); }
+.know ul { margin: 0; padding: 0; list-style: none; }
+.know li { position: relative; padding: 7px 0 7px 32px; line-height: 1.45; }
+.know li svg { position: absolute; left: 0; top: 12px; width: 19px; height: 19px; fill: none; stroke: #1B7A4B; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.know .no svg { stroke: var(--red); }
+.faq { margin-top: 20px; border-top: 2px solid var(--ink); }
+details { border-bottom: 1px solid var(--line); }
+summary { position: relative; padding: 17px 46px 18px 0; font-weight: 700; font-size: 21px; line-height: 1.3; text-wrap: balance; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before, summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 18px; height: 2.5px; margin-top: -1px; background: var(--blue); }
+summary::after { transform: rotate(90deg); transition: transform .2s; }
+details[open] summary::after { transform: none; }
+details p { max-width: 60ch; padding-bottom: 18px; color: #35426F; } details p + p { margin-top: -6px; }
+.know :focus-visible, .look :focus-visible, .film:focus-visible { outline-color: var(--blue); box-shadow: none; }
+@media (max-width: 1023px) { .know .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- night again ---------- */
+.end { --e: clamp(.72px, 100vw / 1440, 1.6px); --f: 720; position: relative; min-height: calc(690 * var(--e)); overflow: clip; color: #FFFFFF; background: linear-gradient(to top, #5C86D4 calc(150 * var(--e)), #2F55B4 calc(270 * var(--e)), #16307E calc(410 * var(--e)), #0A1549 calc(690 * var(--e))); }
+.end::before { content: ""; position: absolute; inset: 0 0 48%; background: radial-gradient(circle at 78.7% 79.3%, rgba(255,255,255,0.64) 0 0.8px, transparent 1.6px), radial-gradient(circle at 66.0% 46.2%, rgba(255,255,255,0.81) 0 0.9px, transparent 2.0px), radial-gradient(circle at 27.7% 77.4%, rgba(255,255,255,0.79) 0 1.0px, transparent 1.9px), radial-gradient(circle at 67.8% 20.1%, rgba(255,255,255,0.68) 0 1.3px, transparent 1.7px), radial-gradient(circle at 79.7% 66.5%, rgba(255,255,255,0.86) 0 0.9px, transparent 1.6px), radial-gradient(circle at 79.4% 77.6%, rgba(255,255,255,0.62) 0 0.7px, transparent 1.7px), radial-gradient(circle at 63.2% 29.4%, rgba(255,255,255,0.92) 0 1.1px, transparent 1.7px), radial-gradient(circle at 65.2% 35.9%, rgba(255,255,255,0.91) 0 1.4px, transparent 1.9px), radial-gradient(circle at 64.2% 67.6%, rgba(255,255,255,0.83) 0 1.5px, transparent 1.6px), radial-gradient(circle at 36.4% 58.6%, rgba(255,255,255,0.53) 0 1.1px, transparent 1.6px), radial-gradient(circle at 87.2% 51.4%, rgba(255,255,255,0.42) 0 1.2px, transparent 1.8px), radial-gradient(circle at 20.2% 47.5%, rgba(255,255,255,0.43) 0 0.8px, transparent 2.0px), radial-gradient(circle at 69.4% 3.2%, rgba(255,255,255,0.82) 0 0.6px, transparent 1.8px), radial-gradient(circle at 89.6% 60.3%, rgba(255,255,255,0.53) 0 0.9px, transparent 1.8px), radial-gradient(circle at 13.4% 96.0%, rgba(255,255,255,0.38) 0 1.0px, transparent 2.0px), radial-gradient(circle at 40.0% 94.2%, rgba(255,255,255,0.50) 0 1.5px, transparent 2.0px), radial-gradient(circle at 66.7% 85.6%, rgba(255,255,255,0.62) 0 1.3px, transparent 2.0px), radial-gradient(circle at 51.6% 46.3%, rgba(255,255,255,0.77) 0 1.0px, transparent 1.6px), radial-gradient(circle at 74.2% 27.0%, rgba(255,255,255,0.64) 0 1.3px, transparent 1.7px), radial-gradient(circle at 3.1% 13.6%, rgba(255,255,255,0.70) 0 0.9px, transparent 1.7px), radial-gradient(circle at 45.3% 89.2%, rgba(255,255,255,0.50) 0 1.0px, transparent 2.0px), radial-gradient(circle at 61.0% 27.2%, rgba(255,255,255,0.63) 0 1.0px, transparent 1.7px), radial-gradient(circle at 38.0% 30.7%, rgba(255,255,255,0.83) 0 0.9px, transparent 1.9px), radial-gradient(circle at 96.1% 88.8%, rgba(255,255,255,0.58) 0 1.1px, transparent 1.8px), radial-gradient(circle at 40.0% 47.9%, rgba(255,255,255,0.83) 0 1.4px, transparent 1.7px), radial-gradient(circle at 1.6% 44.2%, rgba(255,255,255,0.38) 0 0.6px, transparent 2.0px), radial-gradient(circle at 12.0% 69.5%, rgba(255,255,255,0.57) 0 1.4px, transparent 2.0px), radial-gradient(circle at 7.1% 20.1%, rgba(255,255,255,0.92) 0 1.2px, transparent 1.8px), radial-gradient(circle at 77.7% 78.5%, rgba(255,255,255,0.65) 0 1.0px, transparent 1.7px), radial-gradient(circle at 36.5% 15.6%, rgba(255,255,255,0.73) 0 1.1px, transparent 1.7px), radial-gradient(circle at 62.5% 11.1%, rgba(255,255,255,0.41) 0 1.2px, transparent 1.8px), radial-gradient(circle at 89.2% 61.1%, rgba(255,255,255,0.77) 0 0.7px, transparent 2.0px), radial-gradient(circle at 9.2% 60.1%, rgba(255,255,255,0.90) 0 1.4px, transparent 2.0px), radial-gradient(circle at 45.3% 67.2%, rgba(255,255,255,0.82) 0 0.7px, transparent 2.1px), radial-gradient(circle at 90.1% 43.4%, rgba(255,255,255,0.82) 0 1.0px, transparent 1.7px), radial-gradient(circle at 70.8% 8.0%, rgba(255,255,255,0.83) 0 1.5px, transparent 1.7px), radial-gradient(circle at 93.1% 9.9%, rgba(255,255,255,0.86) 0 0.9px, transparent 2.1px), radial-gradient(circle at 43.2% 88.7%, rgba(255,255,255,0.37) 0 0.7px, transparent 2.0px), radial-gradient(circle at 63.6% 52.3%, rgba(255,255,255,0.37) 0 0.8px, transparent 1.8px), radial-gradient(circle at 6.1% 95.3%, rgba(255,255,255,0.81) 0 1.5px, transparent 2.0px), radial-gradient(circle at 34.7% 9.3%, rgba(255,255,255,0.79) 0 0.7px, transparent 1.9px), radial-gradient(circle at 46.5% 48.5%, rgba(255,255,255,0.40) 0 0.7px, transparent 1.9px), radial-gradient(circle at 4.0% 51.4%, rgba(255,255,255,0.44) 0 0.9px, transparent 1.7px), radial-gradient(circle at 56.7% 38.5%, rgba(255,255,255,0.48) 0 0.8px, transparent 1.9px), radial-gradient(circle at 90.2% 41.4%, rgba(255,255,255,0.45) 0 0.9px, transparent 1.7px), radial-gradient(circle at 57.1% 75.9%, rgba(255,255,255,0.69) 0 0.8px, transparent 1.8px); opacity: .85; }
+.home { position: absolute; left: calc(50% + (-560 - var(--f)) * var(--e)); bottom: -1px; width: calc(2560 * var(--e)); height: calc(520 * var(--e)); max-width: none; }
+.help { position: relative; padding: clamp(60px, 7vw, 104px) 0 60px; }
+.help .lede { max-width: 25em; }
+.help .row { margin-top: 26px; }
+.who { margin-top: 30px; } .who b { display: block; font: 400 29px/1.2 var(--head); }
+.who a { display: inline-block; margin-top: 2px; }
+@media (min-width: 2300px) { .end { --e: calc(100vw / 1440); } }
+@media (max-width: 1023px) { .end { --e: clamp(.72px, 100vw / 1000, 1px); --f: 1010; } .help { padding-bottom: calc(350 * var(--e)); } }
+@media (max-width: 560px) { .end { --f: 1070; } }
+.base { background: var(--night); }
+footer { padding: 24px 0 34px; border-top: 1px solid rgba(182, 196, 240, .3); color: var(--dim); font-size: 16px; line-height: 1.55; }
+footer p + p { margin-top: 8px; max-width: 92ch; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pascal Pad","url":"https://kushanict.com/pascalpad/","description":"An offline Pascal compiler for Windows in one small file. It runs programs beside the code and explains mistakes in Sinhala or English.","applicationCategory":"EducationalApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.3","fileSize":"1.5 MB","downloadUrl":"https://kushanict.com/pascalpad/PascalPad-1.3.zip","image":"https://kushanict.com/pascalpad/images/og.jpg","inLanguage":["en","si"],"author":{"@type":"Person","@id":"https://kushanict.com/#kushan","name":"Kushan Dhananjaya","url":"https://kushanict.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"LKR"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="15" fill="#1E2F9E"/><g fill="#FFCF33"><circle cx="19" cy="17.5" r="5.7"/><circle cx="19" cy="32" r="5.7"/><circle cx="19" cy="46.5" r="5.7"/><circle cx="32.5" cy="24.8" r="5.7"/><circle cx="32.5" cy="39.2" r="5.7"/><circle cx="46" cy="32" r="5.7"/></g></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13M5.5 10L12 16.5 18.5 10M4 21h16"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M3 12h18M12.5 3.5L21 12l-8.5 8.5"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM3.5 6.5L12 13l8.5-6.5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M4 13l5.5 5.5L20 6"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#icon"/></svg><span>Pascal Pad</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">How to open it</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#install"><svg aria-hidden="true"><use href="#down"/></svg><span>Get the app</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <div class="falls" id="falls" aria-hidden="true"></div>
+  <div class="say" id="say">
+    <h1>Write Pascal tonight, no&nbsp;internet needed</h1>
+    <p>Pascal Pad is a free Pascal compiler for Windows. It’s one small file, and it explains mistakes in Sinhala or English.</p>
+    <div class="row only-pc">
+      <a class="btn" href="PascalPad-1.3.zip" download data-get id="cta"><svg aria-hidden="true"><use href="#down"/></svg><span>Download for Windows</span></a>
+      <a class="link" href="#install">How to open it</a>
+    </div>
+    <p class="fine only-pc">Version 1.3, a 1.5 MB zip file for Windows 10 and 11.</p>
+    <div class="row only-phone">
+      <a class="btn" href="https://wa.me/?text=Pascal%20Pad%20for%20Windows%3A%20https%3A%2F%2Fkushanict.com%2Fpascalpad%2F"><svg aria-hidden="true"><use href="#send"/></svg><span>Send it to my PC</span></a>
+      <button class="btn line" type="button" data-copy="https://kushanict.com/pascalpad/"><span>Copy the link</span></button>
+    </div>
+    <p class="fine only-phone">Pascal Pad needs a Windows computer. Send this page to yourself on WhatsApp, then open it on the PC. You can also <a href="PascalPad-1.3.zip" download data-get>download the zip here</a> and move it across.</p>
+  </div>
+
+  <div class="scene" id="scene">
+    <img class="moon" src="images/moon.webp" width="960" height="760" alt="">
+    <img src="images/night-back.webp" srcset="images/night-back.webp 2560w, images/night-back-l.webp 3840w" sizes="(max-width: 700px) 850px, (max-width: 1023px) 1280px, 178vw" width="2560" height="640" alt="" fetchpriority="high">
+    <div class="screen">
+      <svg class="ropes" viewBox="0 0 762 530" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7L25 33M758 7L737 33M4 468L25 487M758 468L737 487" fill="none" stroke="#A9B8EE" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M4 7Q381 27 758 7" fill="none" stroke="#5E70BC" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      <div class="cloth">
+        <div class="app" id="app">
+          <img class="shot" src="images/stars.webp" width="2000" height="1250" alt="Pascal Pad with a short program on the left. On the right the program has printed a triangle of yellow stars." fetchpriority="high">
+          <pre class="out" id="out" aria-hidden="true"><span style="--r:1">               * 
+</span><span style="--r:2">              * * 
+</span><span style="--r:3">             * * * 
+</span><span style="--r:4">            * * * * 
+</span><span style="--r:5">           * * * * * 
+</span><span style="--r:6">          * * * * * * 
+</span><span style="--r:7">         * * * * * * * 
+</span></pre>
+          <img class="idle" src="images/idle.webp" width="1000" height="1138" alt="">
+          <label class="edit"><input class="num" type="text" maxlength="2" value="7" inputmode="numeric" autocomplete="off" aria-label="Number of rows, 1 to 12"> do</label>
+          <button class="run" id="run" type="button" aria-label="Run the program in the picture"></button>
+        </div>
+      </div>
+    </div>
+    <img src="images/night-front.webp" srcset="images/night-front.webp 2560w, images/night-front-l.webp 3840w" sizes="(max-width: 700px) 850px, (max-width: 1023px) 1280px, 178vw" width="2560" height="640" alt="A teacher points at an outdoor screen in a village field at night. Students sit on the grass and watch.">
+    <p class="tip">Change the&nbsp;7, then press&nbsp;Run<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 2C10 2 19 6 23 16"/></svg></p>
+  </div>
+
+  <div class="card">
+    <div class="wrap">
+      <p>Change the 7, then press Run</p>
+      <pre aria-label="The program on the screen"><span class="ln" data-n="1"><span><span class="kw">program</span> Stars;</span></span><span class="ln" data-n="2"><span><span class="kw">uses</span> crt;</span></span><span class="ln" data-n="3"><span><span class="kw">var</span> r, n: <span class="fn">integer</span>;</span></span><span class="ln" data-n="4"><span><span class="kw">begin</span></span></span><span class="ln" data-n="5"><span>  <span class="fn">textcolor</span>(yellow);</span></span><span class="ln" data-n="6"><span>  <span class="kw">for</span> r := <span class="nu">1</span> <span class="kw">to</span> <input class="num" type="text" maxlength="2" value="7" inputmode="numeric" autocomplete="off" aria-label="Number of rows, 1 to 12"> <span class="kw">do</span></span></span><span class="ln" data-n="7"><span>  <span class="kw">begin</span></span></span><span class="ln" data-n="8"><span>    <span class="fn">write</span>(<span class="st">' '</span>: <span class="nu">16</span> - r);</span></span><span class="ln" data-n="9"><span>    <span class="kw">for</span> n := <span class="nu">1</span> <span class="kw">to</span> r <span class="kw">do</span></span></span><span class="ln" data-n="10"><span>      <span class="fn">write</span>(<span class="st">'* '</span>);</span></span><span class="ln" data-n="11"><span>    <span class="fn">writeln</span>;</span></span><span class="ln" data-n="12"><span>  <span class="kw">end</span>;</span></span><span class="ln" data-n="13"><span><span class="kw">end</span>.</span></span></pre>
+      <button class="btn" type="button" id="run2"><svg viewBox="0 0 32 32" aria-hidden="true" style="fill:currentColor;stroke:none;width:24px;height:24px"><circle cx="8" cy="7" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="8" cy="25" r="3"/><circle cx="16" cy="11.5" r="3"/><circle cx="16" cy="20.5" r="3"/><circle cx="24" cy="16" r="3"/></svg><span>Run</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="late" id="features">
+  <div class="wrap">
+    <img class="pic" src="images/study.webp" srcset="images/study.webp 900w, images/study-l.webp 1350w" sizes="(max-width: 1023px) 116vw, 800px" width="900" height="740" loading="lazy" alt="A girl at her desk late at night. Pascal Pad on her laptop says: Line 6, put a semicolon at the end of this line.">
+    <div>
+      <h2>Nobody to ask?<br>It explains the mistake</h2>
+      <p class="lede">Here are four mistakes students often make. Choose one to see what Pascal Pad says about it.</p>
+      <div class="tabs" role="group" aria-label="Choose a mistake" id="picks">
+        <button type="button" aria-pressed="true" aria-controls="m1">Missing <code>;</code></button>
+        <button type="button" aria-pressed="false" aria-controls="m2">Wrong spelling</button>
+        <button type="button" aria-pressed="false" aria-controls="m3"><code>=</code> or <code>:=</code></button>
+        <button type="button" aria-pressed="false" aria-controls="m4">Decimals</button>
+      </div>
+      <div class="sheet" id="ide">
+        <div class="case" id="m1">
+          <pre class="pas" tabindex="0" aria-label="Program with a missing semicolon"><span class="ln" data-n="1"><span><span class="kw">program</span> TimesTable;</span></span><span class="ln" data-n="2"><span><span class="kw">var</span></span></span><span class="ln" data-n="3"><span>  n, i: <span class="fn">integer</span>;</span></span><span class="ln" data-n="4"><span><span class="kw">begin</span></span></span><span class="ln" data-n="5"><span>  <span class="fn">write</span>(<span class="st">'Which table? '</span>);</span></span><span class="ln bad" data-n="6"><span>  <u><span class="fn">readln</span>(n)</u></span></span><span class="ln" data-n="7"><span>  <span class="kw">for</span> i := <span class="nu">1</span> <span class="kw">to</span> <span class="nu">12</span> <span class="kw">do</span></span></span><span class="ln" data-n="8"><span>    <span class="fn">writeln</span>(n, <span class="st">' x '</span>, i, <span class="st">' = '</span>, n * i);</span></span><span class="ln" data-n="9"><span><span class="kw">end</span>.</span></span></pre>
+          <div class="msg en"><small>Line 6</small><strong>Put a semicolon <code>;</code> at the end of this line.</strong></div>
+          <div class="msg si" lang="si"><small>පේළිය 6</small><strong>මෙම පේළියේ අවසානයට තිත් කොමාවක් <code>;</code> යොදන්න.</strong></div>
+        </div>
+        <div class="case" id="m2" hidden>
+          <pre class="pas" tabindex="0" aria-label="Program with a spelling mistake"><span class="ln" data-n="1"><span><span class="kw">program</span> TimesTable;</span></span><span class="ln" data-n="2"><span><span class="kw">var</span></span></span><span class="ln" data-n="3"><span>  n, i: <span class="fn">integer</span>;</span></span><span class="ln" data-n="4"><span><span class="kw">begin</span></span></span><span class="ln" data-n="5"><span>  <span class="fn">write</span>(<span class="st">'Which table? '</span>);</span></span><span class="ln" data-n="6"><span>  <span class="fn">readln</span>(n);</span></span><span class="ln" data-n="7"><span>  <span class="kw">for</span> i := <span class="nu">1</span> <span class="kw">to</span> <span class="nu">12</span> <span class="kw">do</span></span></span><span class="ln bad" data-n="8"><span>    <u><span class="fn">writeIn</span></u>(n, <span class="st">' x '</span>, i, <span class="st">' = '</span>, n * i);</span></span><span class="ln" data-n="9"><span><span class="kw">end</span>.</span></span></pre>
+          <div class="msg en"><small>Line 8</small><strong>Pascal doesn’t know <code>writeIn</code>.</strong><span>Did you mean <code>writeln</code>?</span></div>
+          <div class="msg si" lang="si"><small>පේළිය 8</small><strong>Pascal <code>writeIn</code> හඳුනන්නේ නැත.</strong><span>ඔබ අදහස් කළේ <code>writeln</code> ද?</span></div>
+        </div>
+        <div class="case" id="m3" hidden>
+          <pre class="pas" tabindex="0" aria-label="Program that uses = instead of :="><span class="ln" data-n="1"><span><span class="kw">program</span> TimesTable;</span></span><span class="ln" data-n="2"><span><span class="kw">var</span></span></span><span class="ln" data-n="3"><span>  n, i: <span class="fn">integer</span>;</span></span><span class="ln" data-n="4"><span><span class="kw">begin</span></span></span><span class="ln bad" data-n="5"><span>  n <u>=</u> <span class="nu">7</span>;</span></span><span class="ln" data-n="6"><span>  <span class="kw">for</span> i := <span class="nu">1</span> <span class="kw">to</span> <span class="nu">12</span> <span class="kw">do</span></span></span><span class="ln" data-n="7"><span>    <span class="fn">writeln</span>(n, <span class="st">' x '</span>, i, <span class="st">' = '</span>, n * i);</span></span><span class="ln" data-n="8"><span><span class="kw">end</span>.</span></span></pre>
+          <div class="msg en"><small>Line 5</small><strong>Use <code>:=</code> to give a variable a value.</strong><span>A single <code>=</code> only compares.</span></div>
+          <div class="msg si" lang="si"><small>පේළිය 5</small><strong>විචල්‍යයකට අගයක් දීමට <code>:=</code> යොදන්න.</strong><span>තනි <code>=</code> ලකුණ සැසඳීමට පමණයි.</span></div>
+        </div>
+        <div class="case" id="m4" hidden>
+          <pre class="pas" tabindex="0" aria-label="Program that puts a decimal answer in an integer"><span class="ln" data-n="1"><span><span class="kw">program</span> Average;</span></span><span class="ln" data-n="2"><span><span class="kw">var</span></span></span><span class="ln" data-n="3"><span>  a, b: <span class="fn">integer</span>;</span></span><span class="ln" data-n="4"><span>  avg: <span class="fn">integer</span>;</span></span><span class="ln" data-n="5"><span><span class="kw">begin</span></span></span><span class="ln" data-n="6"><span>  a := <span class="nu">7</span>;</span></span><span class="ln" data-n="7"><span>  b := <span class="nu">4</span>;</span></span><span class="ln bad" data-n="8"><span>  avg := <u>(a + b) / <span class="nu">2</span></u>;</span></span><span class="ln" data-n="9"><span>  <span class="fn">writeln</span>(<span class="st">'Average: '</span>, avg);</span></span><span class="ln" data-n="10"><span><span class="kw">end</span>.</span></span></pre>
+          <div class="msg en"><small>Line 8</small><strong><code>avg</code> is declared as <code>integer</code>, so it can’t hold decimals.</strong><span>Declare it as <code>real</code>, or use <code>div</code>, <code>round</code> or <code>trunc</code>.</span></div>
+          <div class="msg si" lang="si"><small>පේළිය 8</small><strong><code>avg</code> යනු <code>integer</code> වර්ගයයි. එහි දශම සංඛ්‍යා තැබිය නොහැක.</strong><span>එය <code>real</code> ලෙස හඳුන්වා දෙන්න, නැතහොත් <code>div</code>, <code>round</code> හෝ <code>trunc</code> යොදන්න.</span></div>
+        </div>
+        <div class="foot">
+          <span class="en">Fix this, then press Run again</span><span class="si" lang="si">මෙය නිවැරදි කර නැවත ධාවනය ඔබන්න</span>
+          <div class="lang" role="group" aria-label="Language of the message" id="langs">
+            <button type="button" aria-pressed="true">English</button>
+            <button type="button" aria-pressed="false" lang="si">සිංහල</button>
+          </div>
+        </div>
+      </div>
+      <p class="after">These are the app’s own words. One button in the app changes its menus and messages to Sinhala.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dawn">
+  <img src="images/dawn.webp" srcset="images/dawn.webp 2560w, images/dawn-l.webp 3840w" sizes="(max-width: 700px) 850px, (max-width: 1023px) 1280px, 178vw" width="2560" height="760" loading="lazy" alt="Sunrise over paddy fields. Students in white uniforms walk to school beside the water, with a mountain behind them.">
+  <div class="wrap">
+    <h2>In the morning, take it to class</h2>
+    <p class="lede">Copy the file to a pen drive and open it on the school computers. There’s nothing to install. Press <kbd>F11</kbd> and the output fills the screen, so everyone can see it on the projector.</p>
+  </div>
+</section>
+
+<section class="ex">
+  <div class="wrap">
+    <div>
+      <h2>Start from 22 ready programs</h2>
+      <p class="lede">Open one from the Examples menu and run it. Then change something and run it again.</p>
+    </div>
+    <dl class="list">
+      <div><dt>First steps</dt><dd>Hello</dd><dd>Read a name and an age</dd><dd>Add two numbers</dd><dd>Area of a circle</dd></div>
+      <div><dt>Decisions</dt><dd>Odd or even</dd><dd>Grade for a mark</dd><dd>Name of the day (case)</dd></div>
+      <div><dt>Loops</dt><dd>Count up and down (for)</dd><dd>Add until 0 (while)</dd><dd>Guess the number (repeat)</dd><dd>Times table</dd><dd>Pascal’s triangle</dd></div>
+      <div><dt>Arrays</dt><dd>Total and average</dd><dd>Largest and smallest</dd><dd>Sort numbers</dd></div>
+      <div><dt>Functions and procedures</dt><dd>Function: larger of two</dd><dd>Procedure: draw boxes</dd><dd>Factorials (recursion)</dd></div>
+      <div><dt>Text, records, files and colour</dt><dd>Count the vowels</dd><dd>Student records</dd><dd>Write and read a file</dd><dd>Colours on the screen</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="reel">
+  <div class="wrap"><h2>Useful in every lesson</h2></div>
+  <div class="film" tabindex="0" role="group" aria-label="Four pictures of Pascal Pad">
+    <i></i>
+    <figure>
+      <div class="frame"><img src="images/answers.webp" width="960" height="600" loading="lazy" alt="Output that asks for three names and marks. The typed answers are yellow, and the last line says: Highest mark: Sithmi with 91"></div>
+      <figcaption><h3>Type answers in the output</h3><p>When a program reaches <code>readln</code>, type the answer beside the question and press Enter.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="images/fullscreen.webp" width="1232" height="770" loading="lazy" alt="Part of the seven times table in full screen, in very large letters"></div>
+      <figcaption><h3>Large letters</h3><p>In full screen, press <b>Ctrl</b> and <b>+</b> until the back row can read it.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="images/recovered.webp" width="960" height="600" loading="lazy" alt="Message in the app: Your unsaved program is back. Pascal Pad closed before you saved it. Press Ctrl+S to keep it."></div>
+      <figcaption><h3>Your work comes back</h3><p>Pascal Pad keeps a copy every 10 seconds. If the power goes, open the app again and your program is there.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><div class="con" role="img" aria-label="TimesTable.exe running in its own window"><b>TimesTable.exe</b><pre aria-hidden="true">    1    2    3    4    5    6    7    8    9   10   11   12
+    2    4    6    8   10   12   14   16   18   20   22   24
+    3    6    9   12   15   18   21   24   27   30   33   36
+    4    8   12   16   20   24   28   32   36   40   44   48
+    5   10   15   20   25   30   35   40   45   50   55   60
+    6   12   18   24   30   36   42   48   54   60   66   72
+    7   14   21   28   35   42   49   56   63   70   77   84
+    8   16   24   32   40   48   56   64   72   80   88   96
+    9   18   27   36   45   54   63   72   81   90   99  108
+   10   20   30   40   50   60   70   80   90  100  110  120
+   11   22   33   44   55   66   77   88   99  110  121  132
+   12   24   36   48   60   72   84   96  108  120  132  144</pre></div></div>
+      <figcaption><h3>Make EXE</h3><p>Save your program as its own <code>.exe</code> file. It runs on Windows PCs that don’t have Pascal Pad.</p></figcaption>
+    </figure>
+    <i></i>
+  </div>
+</section>
+
+<section class="look">
+  <div class="wrap">
+    <div>
+      <h2>Six colour themes</h2>
+      <p class="lede">Choose the one that suits your eyes and your room. Pascal Pad remembers it.</p>
+      <div class="pots" role="group" aria-label="Choose a theme" id="pots">
+        <button type="button" aria-pressed="true" data-t="white-and-blue"><i style="--t:#1E2F9E;--a:#FFFFFF;--b:#101638"></i>White and blue</button>
+        <button type="button" aria-pressed="false" data-t="dark-blue"><i style="--t:#0F1537;--a:#161C40;--b:#0A0E26"></i>Dark blue</button>
+        <button type="button" aria-pressed="false" data-t="classic-blue"><i style="--t:#000080;--a:#0000A8;--b:#000000"></i>Classic blue</button>
+        <button type="button" aria-pressed="false" data-t="white-and-black"><i style="--t:#1F1F1F;--a:#FFFFFF;--b:#000000"></i>White and black</button>
+        <button type="button" aria-pressed="false" data-t="black"><i style="--t:#1A1A1A;--a:#000000;--b:#000000"></i>Black</button>
+        <button type="button" aria-pressed="false" data-t="white"><i style="--t:#EDEFF3;--a:#FFFFFF;--b:#FFFFFF"></i>White</button>
+      </div>
+    </div>
+    <img class="view" id="view" src="images/stars.webp" width="2000" height="1250" loading="lazy" alt="Pascal Pad in the White and blue theme">
+  </div>
+</section>
+
+<section class="inst" id="install">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>How to open it the first time</h2>
+        <p class="lede">There’s nothing to install. Keep the file on your desktop or on a pen drive.</p>
+      </div>
+      <div class="row only-pc"><a class="btn" href="PascalPad-1.3.zip" download data-get><svg aria-hidden="true"><use href="#down"/></svg><span>Download for Windows</span></a></div>
+      <div class="row only-phone"><a class="btn" href="https://wa.me/?text=Pascal%20Pad%20for%20Windows%3A%20https%3A%2F%2Fkushanict.com%2Fpascalpad%2F"><svg aria-hidden="true"><use href="#send"/></svg><span>Send it to my PC</span></a></div>
+    </div>
+    <p class="started" id="started" role="status" hidden>Your download has started. Now go to step 2.</p>
+    <p class="fine only-phone" style="margin-top:22px">Do these steps on the Windows computer.</p>
+    <ol class="steps">
+      <li>
+        <div class="view" aria-hidden="true"><div class="file"><svg viewBox="0 0 64 64"><path d="M4 14a4 4 0 0 1 4-4h15l6 7h27a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#F2B632"/><path d="M4 24h56v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#FFD466"/><path d="M41 17h6v5h-6zm0 10h6v5h-6zm0 10h6v8h-6z" fill="#8A6414"/><path d="M41 22h6v5h-6zm0 10h6v5h-6z" fill="#FFF1C9"/></svg><span>PascalPad-1.3.zip</span></div></div>
+        <h3><b aria-hidden="true">1</b><span>Download the zip</span></h3>
+        <p>If the browser asks about the file, choose <b>Keep</b>.</p>
+      </li>
+      <li>
+        <div class="view" aria-hidden="true"><div class="ctx"><span>Open</span><span class="on">Extract All…</span><span>Copy</span><span>Delete</span></div></div>
+        <h3><b aria-hidden="true">2</b><span>Extract it</span></h3>
+        <p>Right-click the zip and choose <b>Extract All</b>. Don’t open the app from inside the zip.</p>
+      </li>
+      <li>
+        <div class="view" aria-hidden="true"><div class="file sel"><svg><use href="#icon"/></svg><span>PascalPad.exe</span></div></div>
+        <h3><b aria-hidden="true">3</b><span>Open Pascal Pad</span></h3>
+        <p>In the new folder, double-click <b>PascalPad.exe</b>.</p>
+      </li>
+      <li>
+        <div class="view" aria-hidden="true"><div class="guard"><b>Windows protected your PC</b><u>More info</u><i>Run anyway</i></div></div>
+        <h3><b aria-hidden="true">4</b><span>If Windows stops it</span></h3>
+        <p>Click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for new apps that it doesn’t know yet. Do it only for the file from this page.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="know" id="questions">
+  <div class="wrap">
+    <div>
+      <h2>What it can run</h2>
+      <h3>You can use</h3>
+      <ul class="yes">
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><code>if</code>, <code>case</code>, <code>for</code>, <code>while</code> and <code>repeat</code></li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>Arrays, strings, records, sets and text files</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>Functions and procedures, with recursion</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>The units <code>crt</code>, <code>math</code>, <code>sysutils</code>, <code>strutils</code> and <code>dos</code></li>
+      </ul>
+      <h3>You can’t use</h3>
+      <ul class="no">
+        <li><svg aria-hidden="true"><use href="#cross"/></svg>The <code>graph</code> unit</li>
+        <li><svg aria-hidden="true"><use href="#cross"/></svg>Classes and objects</li>
+        <li><svg aria-hidden="true"><use href="#cross"/></svg>Units you write yourself</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Is it free?</summary><p>Yes. Download it and use it at home, at school or in a class.</p></details>
+        <details><summary>Does it need the internet?</summary><p>Only to download it. After that it works offline and sends nothing anywhere.</p></details>
+        <details><summary>Which computers does it work on?</summary><p>Windows 10 and 11. It’s built to open on Windows 7 and 8 as well, but nobody has tested that yet. It doesn’t run on phones, Macs or Chromebooks.</p></details>
+        <details><summary>Will my Free Pascal or Pascal XE programs run?</summary><p>Most programs from school lessons run without changes. Open the <code>.pas</code> file and press Run.</p><p>One thing is different. When a number is too big for <code>integer</code>, Pascal Pad stops and tells you, but Free Pascal normally gives a wrong answer without a warning.</p></details>
+        <details><summary>Can my program show Sinhala?</summary><p>Yes, inside Pascal Pad. If you save the program with Make EXE, the black Windows console may show Sinhala letters as boxes.</p></details>
+        <details><summary>How do I remove or update it?</summary><p>To remove it, delete <code>PascalPad.exe</code>. To update, replace it with the new one. The programs you saved are separate files, so they stay.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <img class="home" src="images/home.webp" srcset="images/home.webp 2560w, images/home-l.webp 3840w" sizes="(max-width: 700px) 850px, (max-width: 1023px) 1280px, 178vw" width="2560" height="520" loading="lazy" alt="A village house at night with its lamp on, a sleeping dog at the door, and a red post box by the path.">
+  <div class="wrap help">
+    <h2>Found a problem?</h2>
+    <p class="lede">If a program doesn’t run, or a message in the app looks wrong, let me know.</p>
+    <div class="row"><a class="btn" href="mailto:info@kushanict.com?subject=Pascal%20Pad"><svg aria-hidden="true"><use href="#mail"/></svg><span>info@kushanict.com</span></a></div>
+    <p class="who"><b>Kushan Dhananjaya</b><a href="https://kushanict.com/">kushanict.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<div class="base">
+  <footer class="wrap">
+    <p>Pascal Pad 1.3, December 2026. © 2026 Kushan Dhananjaya.</p>
+    <p>Pascal Pad includes Scintilla, Copyright 1998-2021 by Neil Hodgson, and IBM Plex Mono, Copyright 2017 IBM Corp., used under the SIL Open Font License 1.1. The full notices are in the app: press F1.</p>
+  </footer>
+</div>
+
+<script>
+{
+  const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- the program on the screen; every row it prints sends a shooting star across the sky ---------- */
+  const hero = $('#top'), out = $('#out'), falls = $('#falls'), nums = $$('.num');
+  const STEP = 130;                                                   // milliseconds for one row
+  let timer = 0, touched = false, seen = true;
+  const size = v => Math.min(12, Math.max(1, Math.round(Number(v)) || 7));
+  const wide = () => nums.forEach(n => n.style.setProperty('--d', Math.max(1, n.value.length)));
+
+  function print(n) {                                                 // what the real program prints: write(' ': 16 - r), then r times '* '
+    out.style.setProperty('--n', n);
+    out.innerHTML = Array.from({ length: n }, (_, i) => `<span style="--r:${i + 1}">${' '.repeat(15 - i)}${'* '.repeat(i + 1)}\n</span>`).join('');
+  }
+  function play() {
+    const n = size(nums.find(e => e === document.activeElement)?.value ?? nums[0].value);
+    nums.forEach(e => { e.value = n; }); wide(); touched = true; clearTimeout(timer);
+    print(n); hero.classList.remove('wait', 'play'); falls.textContent = '';
+    if (still.matches) return;
+    void hero.offsetWidth; hero.classList.add('play');
+    const spot = (k, i) => (i * k + .31) % 1, u = hero.clientWidth < 701 ? .55 : Math.min(1.3, hero.clientWidth / 1440);
+    falls.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--r:${i + 1};--l:${Math.round((130 + 110 * spot(.7549, i)) * u)}px;left:${(34 + 64 * spot(.618, i)).toFixed(1)}%;top:${(4 + 44 * spot(.382, i)).toFixed(1)}%"></i>`).join('');
+    timer = setTimeout(() => { hero.classList.remove('play'); falls.textContent = ''; }, STEP * (n + 1) + 1100);
+  }
+  nums.forEach(e => {
+    e.addEventListener('focus', () => { touched = true; e.select(); });
+    e.addEventListener('input', () => { e.value = e.value.replace(/\D/g, ''); nums.forEach(o => { if (o !== e) o.value = e.value; }); wide(); });
+    e.addEventListener('blur', () => { const n = size(e.value); nums.forEach(o => { o.value = n; }); wide(); });
+    e.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); play(); } });
+  });
+  $('#run').addEventListener('click', play);
+  $('#run2').addEventListener('click', () => { play(); $('#scene').scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); });
+  addEventListener('keydown', e => { if (e.key === 'F9' && seen) { e.preventDefault(); play(); } });
+  if (!still.matches) hero.classList.add('wait');
+  new IntersectionObserver(es => {
+    seen = es[0].isIntersecting;
+    if (seen && !touched) setTimeout(() => { if (!touched) play(); }, 1500);
+  }, { threshold: .25 }).observe($('#app'));
+
+  /* ---------- the other stars ---------- */
+  const sky = $('#sky');
+  function paint() {
+    const w = hero.clientWidth, h = hero.clientHeight, d = Math.min(devicePixelRatio || 1, 2), c = sky.getContext('2d');
+    sky.width = w * d; sky.height = h * d; c.scale(d, d);
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const low = h * .74;
+    for (let i = Math.round(w * low / 2300); i--;) {
+      const x = rnd() * w, y = rnd() ** 1.25 * low, a = (.2 + .75 * rnd() ** 2) * (1 - (y / low) ** 1.6), r = .45 + rnd() ** 5 * 1.15;
+      c.globalAlpha = a; c.fillStyle = rnd() < .2 ? '#FFE9B8' : rnd() < .5 ? '#CFE0FF' : '#FFFFFF'; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.fill();
+    }
+  }
+  let again = 0; new ResizeObserver(() => { cancelAnimationFrame(again); again = requestAnimationFrame(paint); }).observe(hero);
+
+  /* ---------- header ---------- */
+  const hdr = $('#hdr'), top = () => hdr.classList.toggle('on', scrollY > 30);
+  addEventListener('scroll', top, { passive: true }); top();
+  new IntersectionObserver(es => hdr.classList.toggle('past', !es[0].isIntersecting && scrollY > 200), { rootMargin: '-70px 0px 0px' }).observe($('#say'));
+
+  /* ---------- mistakes, languages, themes ---------- */
+  const one = (group, b) => $$('button', group).forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#picks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; one($('#picks'), b); $$('.case').forEach(c => { c.hidden = c.id !== b.getAttribute('aria-controls'); }); });
+  $('#langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; one($('#langs'), b); $('#ide').classList.toggle('in-si', b.lang === 'si'); });
+  $('#pots').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; one($('#pots'), b); const v = $('#view'); v.src = b.dataset.t === 'white-and-blue' ? 'images/stars.webp' : `images/theme-${b.dataset.t}.webp`; v.alt = `Pascal Pad in the ${b.textContent.trim()} theme`; });
+
+  /* ---------- copy the link, and what to do after the download ---------- */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const s = $('span', b), old = s.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy); s.textContent = 'Copied'; } catch { s.textContent = 'Press and hold the address bar to copy'; }
+    setTimeout(() => { s.textContent = old; }, 3000);
+  }));
+  $$('[data-get]').forEach(a => a.addEventListener('click', e => {
+    if (e.defaultPrevented) return;
+    setTimeout(() => { $('#started').hidden = false; $('#install').scrollIntoView(); }, 400);
+  }));
+}
+</script>
+</body>
+</html>
