@@ -1,6 +1,6 @@
 // Keeps Pascal Pad on the device, so that it opens without the internet. A new version is fetched in the background and
 // used the next time the page is opened.
-const CACHE = 'pascalpad-20be24549394', FILES = ["./", "app.js", "engine.js", "fonts/IBMPlexMono-Bold.woff2", "fonts/IBMPlexMono-Italic.woff2", "fonts/IBMPlexMono-Text.woff2", "fonts/IBMPlexSans-SemiBold-Latin1.woff2", "fonts/IBMPlexSans-Text-Latin1.woff2", "icon-192.png", "icon-32.png", "icon-512.png", "icon-apple.png", "icon-maskable.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'pascalpad-5dc681c89663', FILES = ["./", "app.js", "engine.js", "fonts/IBMPlexMono-Bold.woff2", "fonts/IBMPlexMono-Italic.woff2", "fonts/IBMPlexMono-Text.woff2", "fonts/IBMPlexSans-SemiBold-Latin1.woff2", "fonts/IBMPlexSans-Text-Latin1.woff2", "icon-192.png", "icon-32.png", "icon-512.png", "icon-apple.png", "icon-maskable.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
