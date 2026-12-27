@@ -574,7 +574,7 @@ footer p + p { margin-top: 8px; max-width: 92ch; }
       <h2>Questions</h2>
       <div class="faq">
         <details open><summary>Is it free?</summary><p>Yes. Download it and use it at home, at school or in a class.</p></details>
-        <details><summary>Does it need the internet?</summary><p>The Windows app needs it only for the download. The browser version needs it for your first visit. After that, both work offline and send nothing anywhere.</p></details>
+        <details><summary>Does it need the internet?</summary><p>The Windows app needs it only for the download. The browser version needs it for your first visit. After that, both work offline, and your programs are never sent anywhere.</p></details>
         <details><summary>Can I use it on a phone, a Mac or a Chromebook?</summary><p>Yes, in the browser. Open <a href="/pascal/">kushanict.com/pascal</a>. It has the same examples, colours and messages in Sinhala and English. Only Make EXE is missing: that needs the Windows app.</p></details>
         <details><summary>Which computers does the Windows app work on?</summary><p>Windows 10 and 11. It’s built to open on Windows 7 and 8 as well, but nobody has tested that yet.</p></details>
         <details><summary>Will my Free Pascal or Pascal XE programs run?</summary><p>Most programs from school lessons run without changes. Open the <code>.pas</code> file and press Run.</p><p>One thing is different. When a number is too big for <code>integer</code>, Pascal Pad stops and tells you, but Free Pascal normally gives a wrong answer without a warning.</p></details>
@@ -599,7 +599,7 @@ footer p + p { margin-top: 8px; max-width: 92ch; }
 
 <div class="base">
   <footer class="wrap">
-    <p>Pascal Pad 1.7.1, December 2026. © 2026 Kushan Dhananjaya.</p>
+    <p>Pascal Pad 1.7.1, December 2026. © 2026 Kushan Dhananjaya. <a href="privacy.html">Privacy</a></p>
     <p>Pascal Pad includes Scintilla, Copyright 1998-2021 by Neil Hodgson, and IBM Plex Mono, Copyright 2017 IBM Corp., used under the SIL Open Font License 1.1. The full notices are in the app: press F1.</p>
   </footer>
 </div>
@@ -680,6 +680,18 @@ footer p + p { margin-top: 8px; max-width: 92ch; }
     if (e.defaultPrevented) return;
     setTimeout(() => { $('#started').hidden = false; $('#install').scrollIntoView(); }, 400);
   }));
+
+  /* ---------- counts visits and downloads (totals only: https://pascalpad.goatcounter.com). privacy.html says what is recorded ---------- */
+  const SITE = 'pascalpad';
+  const here = location.protocol === 'https:' && /^(www\.)?kushanict\.com$/.test(location.hostname);
+  const refused = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';                             // this browser asks for privacy
+  const count = what => {
+    if (!here || refused) return;
+    const q = new URLSearchParams({ ...what, s: `${screen.width},${screen.height},${devicePixelRatio || 1}`, rnd: Math.random().toString(36).slice(2) });
+    fetch(`https://${SITE}.goatcounter.com/count?${q}`, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {});
+  };
+  count({ p: '/pascalpad/', t: 'Pascal Pad download page' });
+  $$('[data-get]').forEach(a => a.addEventListener('click', () => count({ p: 'download: Windows app', t: 'Windows app downloaded', e: 'true' })));
 }
 </script>
 </body>
