@@ -681,17 +681,76 @@ footer p + p { margin-top: 8px; max-width: 92ch; }
     setTimeout(() => { $('#started').hidden = false; $('#install').scrollIntoView(); }, 400);
   }));
 
-  /* ---------- counts visits and downloads (totals only: https://pascalpad.goatcounter.com). privacy.html says what is recorded ---------- */
-  const SITE = 'pascalpad';
-  const here = location.protocol === 'https:' && /^(www\.)?kushanict\.com$/.test(location.hostname);
-  const refused = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';                             // this browser asks for privacy
-  const count = what => {
-    if (!here || refused) return;
-    const q = new URLSearchParams({ ...what, s: `${screen.width},${screen.height},${devicePixelRatio || 1}`, rnd: Math.random().toString(36).slice(2) });
-    fetch(`https://${SITE}.goatcounter.com/count?${q}`, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {});
-  };
-  count({ p: '/pascalpad/', t: 'Pascal Pad download page' });
-  $$('[data-get]').forEach(a => a.addEventListener('click', () => count({ p: 'download: Windows app', t: 'Windows app downloaded', e: 'true' })));
+  /* ---------- counts visits and what is pressed, with GoatCounter (totals only: https://pascalpad.goatcounter.com) ----------
+     Never a name, an IP address or a program. privacy.html lists everything that is counted: change both together.
+     The browser version (pascal/app.js) counts in the same way. */
+  {
+    const SITE = 'pascalpad', HOSTS = ['kushanict.com', 'www.kushanict.com'];
+    const counted = () => location.protocol === 'https:' && HOSTS.includes(location.hostname);
+    const refused = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';                        // this browser asks for privacy
+    // Everything is counted once in a visit: this tab remembers it for 8 hours. (With GoatCounter's own way, a whole class behind one Wi-Fi is one visitor: ns.)
+    const KEY = 'pascalpad.counted', HOURS = 8;
+    let seen = {};
+    try { seen = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { /* not allowed, or empty */ }
+    const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(seen)); } catch { /* the page itself still remembers */ } };
+
+    const line = [];
+    let timer = 0, next = 0;
+    function send(p, t, page) {
+      if (!counted() || refused() || Date.now() - seen[p] < HOURS * 36e5) return;
+      seen[p] = Date.now();
+      keep();
+      line.push({ p, t, page, tries: 0 });
+      pump();
+    }
+    function pump() {  // GoatCounter takes at most 4 a second from one address
+      clearTimeout(timer);
+      if (!line.length) return;
+      const wait = next - Date.now();
+      if (wait > 0) return timer = setTimeout(pump, wait);
+      next = Date.now() + 400;
+      post(line.shift());
+      pump();
+    }
+    function post(x) {
+      const q = new URLSearchParams({ p: x.p, t: x.t, ...(x.page ? {} : { e: 'true' }), ns: 'true', s: `${screen.width},${screen.height},${devicePixelRatio || 1}`, rnd: Math.random().toString(36).slice(2) });
+      fetch(`https://${SITE}.goatcounter.com/count?${q}`, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {
+        // no internet, or too many at once from one school: try again a little later
+        if (++x.tries < 4 && navigator.onLine !== false) setTimeout(() => { line.push(x); pump(); }, 1500 * x.tries + Math.random() * 4000);
+        else { delete seen[x.p]; keep(); }
+      });
+    }
+    addEventListener('pagehide', () => { clearTimeout(timer); while (line.length) post(line.shift()); });
+
+    // where the visitor came from: only one of these names, never the address
+    const PLACES = [[/classroom\.google/, 'Google Classroom'], [/(^|\.)google\.|com\.google/, 'Google'], [/facebook|(^|\.)fb\.|messenger/, 'Facebook'], [/whatsapp/, 'WhatsApp'], [/youtube|youtu\.be/, 'YouTube'],
+      [/instagram/, 'Instagram'], [/tiktok/, 'TikTok'], [/telegram|(^|\.)t\.me$/, 'Telegram'], [/(^|\.)bing\.|duckduckgo|yahoo/, 'another search engine'], [/github\.com$/, 'GitHub']];
+    function from() {
+      const u = new URL(location.href), given = (u.searchParams.get('from') || '').toLowerCase();
+      if (u.searchParams.has('from')) {  // the special links: ?from=facebook. Taken away, so that a copied address does not count wrongly
+        u.searchParams.delete('from');
+        history.replaceState(history.state, '', u);
+        const named = PLACES.find(x => x[1].toLowerCase() === given);
+        if (named) return named[1];
+      }
+      let r;
+      try { r = new URL(document.referrer); } catch { return 'not known'; }
+      if (HOSTS.includes(r.hostname)) return /^\/(index\.html)?$/.test(r.pathname) ? 'main page of kushanict.com' : '';
+      return (PLACES.find(x => x[0].test(r.hostname)) || [0, 'another website'])[1];
+    }
+    let source;
+    const visit = () => {
+      if (document.hidden) return;
+      send('/pascalpad/', 'Pascal Pad download page', true);
+      if (counted()) source ??= from();
+      if (source) send('from: ' + source, 'Came from: ' + source);
+    };
+    visit();
+    document.addEventListener('visibilitychange', visit);
+    $$('[data-get]').forEach(a => a.addEventListener('click', () => send('download: Windows app', 'Windows app downloaded')));
+    $$('a[href="/pascal/"]').forEach(a => a.addEventListener('click', () => send('pressed: Use it in the browser', 'Went to the browser version')));
+    $$('#questions details').forEach(d => $('summary', d).addEventListener('click', () => { if (!d.open) send('question: ' + $('summary', d).textContent.trim(), 'Question opened'); }));
+  }
 }
 </script>
 </body>
