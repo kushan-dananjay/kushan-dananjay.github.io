@@ -2,9 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pascal Pad</title>
+<title>Online Pascal compiler in Sinhala and English | Pascal Pad</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="Write, check and run Pascal programs in your browser. In English or Sinhala, also without the internet.">
+<meta name="description" content="Write and run Pascal programs online, on a phone or a computer. Free, with 22 example programs and mistakes explained in Sinhala and English.">
+<link rel="canonical" href="https://kushanict.com/pascal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pascal Pad">
+<meta property="og:title" content="Online Pascal compiler in Sinhala and English | Pascal Pad">
+<meta property="og:description" content="Write and run Pascal programs in the browser. Mistakes are explained in Sinhala and English.">
+<meta property="og:url" content="https://kushanict.com/pascal/">
+<meta property="og:image" content="https://kushanict.com/pascalpad/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pascal Pad","url":"https://kushanict.com/pascal/","description":"Online Pascal compiler that explains mistakes in Sinhala and English.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["en","si"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"LKR"},"author":{"@type":"Person","name":"Kushan Dhananjaya","url":"https://kushanict.com/"},"image":"https://kushanict.com/pascalpad/images/og.jpg"}
+</script>
 <meta name="author" content="Kushan Dhananjaya">
 <meta name="theme-color" content="#1e2f9e">
 <meta name="apple-mobile-web-app-title" content="Pascal Pad">
@@ -64,7 +77,7 @@
 <noscript><p style="padding:24px;color:#fff">Pascal Pad needs JavaScript. Switch it on in your browser and open this page again.</p></noscript>
 <script>
 addEventListener('error', function () {  // an old browser that does not understand the program at all
-  if (document.title === 'Pascal Pad') document.body.innerHTML = '<p style="padding:24px;color:#fff;font:17px sans-serif">This browser is too old for Pascal Pad. Update it, or open this page in the newest Chrome, Edge, Firefox or Safari.</p>';
+  if (!document.documentElement.dataset.started) document.body.innerHTML = '<p style="padding:24px;color:#fff;font:17px sans-serif">This browser is too old for Pascal Pad. Update it, or open this page in the newest Chrome, Edge, Firefox or Safari.</p>';
 });
 </script>
 <script src="app.js"></script>
